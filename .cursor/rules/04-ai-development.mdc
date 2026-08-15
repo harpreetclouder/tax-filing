@@ -1,0 +1,128 @@
+---
+description: "AI, LLM, RAG, fine-tuning and Soup development rules"
+globs:
+  - "services/document-ai/**/*"
+  - "services/model-inference/**/*"
+  - "services/training/**/*"
+  - "datasets/**/*"
+  - "evaluation/**/*"
+  - "specs/**/*"
+  - "tasks/**/*"
+  - "plans/**/*"
+  - "docs/adr/**/*"
+alwaysApply: false
+---
+
+# AI Development Rules
+
+## AI is not the source of truth
+
+The canonical TaxCase is the source of truth.
+
+LLM output is a candidate interpretation.
+
+Pipeline:
+
+LLM
+→ structured output
+→ schema validation
+→ evidence validation
+→ domain validation
+→ accepted/rejected
+
+## Structured output
+
+Never consume arbitrary natural language when structured data is expected.
+
+Use explicit schemas.
+
+## Evidence
+
+Extraction output must include provenance.
+
+Example:
+
+{
+  value,
+  confidence,
+  source,
+  evidence,
+  verificationStatus
+}
+
+## Abstention
+
+The model must be allowed to return:
+
+UNKNOWN
+NEEDS_REVIEW
+
+Never force a prediction.
+
+## Fine-tuning
+
+Do not fine-tune before a baseline evaluation exists.
+
+Compare:
+
+1. Base model
+2. Base + prompting
+3. Base + RAG
+4. Base + LoRA
+5. Base + LoRA + RAG
+
+Choose based on measured performance.
+
+## Soup
+
+Soup is training infrastructure.
+
+It must NOT become a runtime dependency of the tax application.
+
+Training:
+
+dataset
+→ Soup
+→ fine-tuned model
+→ evaluation
+→ model registry
+
+Runtime:
+
+application
+→ inference service
+→ versioned model
+
+## Training data
+
+Never use customer production data for training without explicit authorization and compliance approval.
+
+Prefer:
+
+- anonymized data
+- synthetic data
+- legally authorized datasets
+
+## Model versioning
+
+Every production result must be traceable to:
+
+- model version
+- prompt version
+- dataset version
+- schema version
+- tax-rule version
+
+## Evaluation
+
+Do not evaluate with "looks good".
+
+Track:
+
+- exact extraction accuracy
+- monetary exact-match accuracy
+- JSON validity
+- evidence coverage
+- hallucination rate
+- abstention rate
+- regression rate

@@ -1,0 +1,86 @@
+---
+description: "Testing and verification rules. Verify against the spec, not against 'it compiles'."
+alwaysApply: true
+---
+
+# Testing Strategy
+
+Code is not complete because it compiles.
+
+It is complete when behavior is verified against the parent specification.
+
+## Every change
+
+At minimum:
+
+1. Format
+2. Typecheck
+3. Lint
+4. Targeted tests
+5. Relevant integration tests
+6. Review git diff
+7. Confirm relevant spec acceptance criteria still hold
+
+## Tax changes
+
+Also run:
+
+- exact calculation tests
+- boundary tests
+- invalid input tests
+- assessment-year tests
+- regression tests
+
+## AI changes
+
+Also test:
+
+- JSON schema validity
+- required fields
+- malformed output
+- missing evidence
+- conflicting documents
+- abstention
+- hallucination
+- regression
+
+## Critical financial values
+
+Prefer exact equality assertions.
+
+Avoid fuzzy matching for:
+
+- salary
+- TDS
+- deductions
+- capital gains
+- tax
+- refund
+
+## Golden dataset
+
+Changes to:
+
+- model
+- prompt
+- extraction schema
+- tax rules
+- ITR mapping
+
+must run against the golden dataset when available.
+
+## Security tests
+
+When a change adds logging, APIs, fixtures, or document/evidence payloads:
+
+- assert logs cannot contain PAN / Aadhaar / account / evidence text
+- assert secrets are not in the diff
+- use redacted fixtures
+
+Full DPDP/IAM tests wait for `000-security-privacy` READY.
+
+## Failure handling
+
+Do not delete or weaken tests because implementation is difficult.
+
+Fix the implementation or explicitly document the changed requirement in the spec first.

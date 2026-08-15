@@ -1,0 +1,262 @@
+---
+description: "Canonical delivery pipeline. Do not reorder phases."
+alwaysApply: true
+---
+
+# Development Workflow
+
+This is the only allowed order of work:
+
+```text
+PRODUCT_PLAN.md / MASTER_PLAN.md
+        ↓
+SPEC (starts DRAFT)
+        ↓
+ADR (only if required; Accepted before spec is READY)
+        ↓
+SPEC READY
+        ↓
+      TASKS
+        ↓
+       PLAN
+        ↓
+  IMPLEMENTATION
+        ↓
+       TEST
+        ↓
+VERIFY AGAINST SPEC
+        ↓
+     COMPLETE
+```
+
+Do not reorder these phases.
+Do not skip SPEC, TASKS, PLAN, TEST, or VERIFY for feature work.
+Do not write production code from a `DRAFT` specification.
+
+Security is a gate on every phase, not a substitute for this order.
+
+See `.cursor/rules/06-security.mdc` and `docs/architecture/security-guardrails.md`.
+
+- Lane A (no PII logs, no secrets in git, no Aadhaar by default) is mandatory now.
+- Lane B (encryption, RBAC, DPDP product) is deferred to `specs/000-security-privacy.md`. Record it. Do not waive it.
+
+---
+
+# Artifact identity
+
+| Artifact | Path | ID |
+|---|---|---|
+| Spec | `specs/NNN-slug.md` | `003` |
+| ADR | `docs/adr/NNNN-slug.md` | `0001` |
+| Task | `tasks/active/NNN-SS-slug.md` | `003-01` |
+| Plan | `plans/NNN-SS-slug.md` | `003-01` (same as task) |
+
+Every task and plan must name its parent spec.
+Every plan must name its parent task.
+If an ADR exists for the spec, tasks and plans must name it.
+
+Use templates:
+
+- `specs/SPEC_TEMPLATE.md`
+- `docs/adr/ADR_TEMPLATE.md`
+- `tasks/TASK_TEMPLATE.md`
+- `plans/PLAN_TEMPLATE.md`
+
+---
+
+# PHASE 0 — INVESTIGATE
+
+Before changing production code:
+
+1. Read `AGENTS.md`.
+2. Read relevant sections of `PRODUCT_PLAN.md`.
+3. Read relevant sections of `MASTER_PLAN.md`.
+4. Read applicable `.cursor/rules/*.mdc`.
+5. Search `specs/`.
+6. Search `docs/adr/`.
+7. Search `tasks/` and `plans/`.
+8. Inspect existing implementation and tests.
+
+Do not assume functionality exists.
+Do not immediately modify production code.
+
+---
+
+# PHASE 1 — SPEC
+
+A specification is required for:
+
+- new features and behavior changes
+- APIs, database, ITR, filing, security, or architecture changes
+- tax-rule, AI/model, RAG, or extraction contract changes
+- external integrations
+
+Search `specs/` first. Update an existing spec when the request changes it.
+Create a new spec only when no relevant spec exists.
+
+A specification may be implemented only when:
+
+```text
+Status: READY
+```
+
+`DRAFT` means research is incomplete. Required ADRs are written while the spec is still DRAFT.
+
+Mark `READY` only after:
+
+- no critical open questions remain on that spec
+- every ADR that spec depends on is `Accepted`, or the spec records `ADR: none`
+
+Do not create tasks, plans, or production code from a `DRAFT` spec.
+
+Required sections are listed in `specs/SPEC_TEMPLATE.md`.
+
+The Security & Privacy section is mandatory for every spec. Taxpayer-data specs must fill Lane A and list Lane B as deferred. `N/A` is forbidden for taxpayer data. A missing security section fails the spec quality gate.
+
+---
+
+# PHASE 2 — ADR
+
+ADR is optional.
+
+Create an ADR only when the spec introduces or changes a significant decision, for example:
+
+- persistence or service boundary
+- inference / OCR / model architecture
+- filing architecture
+- tax-rule versioning approach
+- significant security architecture (encryption, identity, residency, processor choice)
+
+Write it to:
+
+```text
+docs/adr/NNNN-slug.md
+```
+
+Status must be `Accepted` before the parent spec is marked READY, and before any task that depends on it.
+
+If no ADR is required, record `ADR: none` on the spec, mark the spec READY, then continue to TASKS.
+
+---
+
+# PHASE 3 — TASKS
+
+Create tasks only after:
+
+- Spec = `READY`
+- ADR = `Accepted` or not required
+
+Write one file per task under `tasks/active/`:
+
+```text
+tasks/active/003-01-form16-classifier.md
+```
+
+Rules:
+
+- one primary responsibility per task
+- independently testable
+- references parent spec (and ADR if any)
+- small enough for a 30–120 minute change budget
+
+Do not create tasks for a `DRAFT` spec.
+
+---
+
+# PHASE 4 — PLAN
+
+Write one implementation plan per task:
+
+```text
+plans/003-01-form16-classifier.md
+```
+
+The spec defines WHAT and WHY.
+The task defines the slice of work.
+The plan defines HOW that slice will be implemented.
+
+A plan must include:
+
+- files to inspect
+- files expected to change
+- implementation steps
+- data / API / AI / tax / security impact
+- Lane A check (PII logs, secrets, fixtures)
+- risks
+- test plan
+- verification against the spec's acceptance criteria
+- rollback / recovery
+- definition of done
+
+Do not start implementation without a written plan for that task.
+
+---
+
+# PHASE 5 — IMPLEMENT
+
+Implement only the current task, according to its plan and parent spec.
+
+- reuse existing abstractions
+- do not duplicate logic
+- do not add scope that is not in the spec
+- do not change public APIs unless the spec says so
+- if the spec is wrong, stop and update the spec first
+
+---
+
+# PHASE 6 — TEST
+
+Run targeted tests first, then broader tests.
+
+Always, where the toolchain exists:
+
+- formatter
+- type checker
+- lint
+- unit tests for the change
+- relevant integration tests
+
+Tax changes also require exact, boundary, invalid, assessment-year, and regression tests.
+
+AI changes also require schema, evidence, abstention, conflict, hallucination, and regression tests.
+
+Do not weaken a failing test to make the change pass.
+
+---
+
+# PHASE 7 — VERIFY AGAINST SPEC
+
+Confirm:
+
+- every relevant acceptance criterion is met or explicitly deferred in the spec
+- architecture boundaries in `MASTER_PLAN.md` still hold
+- AI does not calculate final tax
+- material facts have evidence
+- conflicts are not silently resolved
+- filing still requires explicit approval
+- Lane A: no secrets or PII in logs or diffs
+- Lane B not silently marked N/A on taxpayer-data work
+
+Then inspect `git diff`.
+
+---
+
+# PHASE 8 — COMPLETE
+
+A task is complete only when:
+
+- implementation matches the spec
+- tests passed
+- verification passed
+- `docs/WORK_PROGRESS.md` is updated
+- the task file is moved to `tasks/completed/` when the task itself is done
+
+A spec is `COMPLETED` only when every listed implementation task is done and all acceptance criteria are checked.
+
+---
+
+# Trivial exceptions
+
+A full spec is not required for typos, formatting, comments, documentation-only corrections, or a tiny bug fix that restores already-specified behavior.
+
+Those changes still need investigation, a small plan in the reply, tests if behavior is involved, and verification.

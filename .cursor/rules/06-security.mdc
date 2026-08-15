@@ -1,0 +1,41 @@
+---
+description: "Immediate security guardrails. Implementation of full DPDP/IAM stack is deferred; logging and secret rules are not."
+alwaysApply: true
+---
+
+# Security
+
+Read `docs/architecture/security-guardrails.md`.
+
+Lane A is mandatory now. Lane B is deferred and must be named, not skipped.
+
+## Lane A — never
+
+Never log or commit:
+
+- PAN
+- Aadhaar
+- full bank account numbers
+- tax document contents or evidence text
+- authentication tokens, API secrets
+- raw LLM prompts that contain taxpayer PII
+
+Never add Aadhaar to a domain model unless a READY spec and ADR say so.
+
+Never waive Lane A to make a test or demo pass.
+
+Never describe taxpayer-data work as having “no security impact.”
+
+## Lane B — deferred
+
+Encryption, RBAC, DPDP notice/consent, retention, processor contracts, breach process, and residency are deferred to `specs/000-security-privacy.md`.
+
+If a spec or plan touches taxpayer data:
+
+- fill Security & Privacy using both lanes
+- write `Deferred: see security-guardrails.md` for Lane B
+- do not write `N/A`
+
+## VERIFY
+
+A change fails VERIFY if the diff introduces PII logging, secrets in git, or unredacted document fixtures in production paths.

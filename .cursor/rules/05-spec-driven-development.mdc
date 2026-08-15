@@ -1,0 +1,758 @@
+---
+description: "Mandatory spec-driven development. Every feature must have an approved implementation spec before production code is created or modified."
+alwaysApply: true
+---
+
+# Spec-Driven Development
+
+## Core Rule
+
+NO FEATURE IMPLEMENTATION WITHOUT A SPEC.
+
+For every new feature, meaningful behavior change, integration, or architectural change:
+
+1. Understand the request.
+2. Inspect the existing codebase.
+3. Search for an existing relevant spec.
+4. Create or update the spec.
+5. Review the spec against the architecture.
+6. Write an ADR if a significant architecture decision is required. Accept required ADRs while the spec is still DRAFT.
+7. Mark READY only after those ADRs are Accepted (or `ADR: none`) and no critical open question remains.
+8. Break the spec into implementation tasks.
+9. Write a plan per task under `plans/`.
+10. Only then modify production code.
+11. Implement according to the spec and the task plan.
+12. Test, then verify against the spec's acceptance criteria.
+13. Update the spec first if agreed behavior must change.
+
+The specification is the contract for the implementation.
+
+---
+
+# 1. Mandatory Workflow
+
+Every feature must follow:
+
+User Request
+    ↓
+Repository Investigation
+    ↓
+Existing Spec Search
+    ↓
+Create / Update Spec (DRAFT)
+    ↓
+ADR (only if required; Accepted before READY)
+    ↓
+Spec Review (Status: READY)
+    ↓
+Tasks
+    ↓
+Plan (one per task)
+    ↓
+Implementation
+    ↓
+Tests
+    ↓
+Verify against spec acceptance criteria
+    ↓
+Completion
+
+The ordered phases live in `.cursor/rules/01-workflow.mdc`. Do not reorder them.
+
+Never jump directly from:
+
+User Request
+    ↓
+Code
+
+---
+
+# 2. Before Creating a Spec
+
+Before writing the specification:
+
+1. Read `AGENTS.md`.
+2. Read relevant sections of `PRODUCT_PLAN.md`.
+3. Read relevant sections of `MASTER_PLAN.md`.
+4. Read applicable `.cursor/rules/*.mdc`.
+5. Inspect the existing implementation.
+6. Search `specs/` for related specifications.
+7. Search `docs/adr/` for relevant architecture decisions.
+8. Search the codebase for existing functionality.
+9. Read relevant tests.
+
+Do not design the feature without understanding the existing system.
+
+---
+
+# 3. When a Spec Is Required
+
+A spec is REQUIRED for:
+
+- New features
+- New APIs
+- New workflows
+- New document types
+- Tax behavior changes
+- Tax-rule changes
+- AI/LLM features
+- Prompt behavior changes affecting production
+- RAG changes affecting production behavior
+- Model changes affecting output contracts
+- Database schema changes
+- ITR changes
+- Filing changes
+- Authentication/authorization changes
+- External integrations
+- Significant UI flows
+- Architectural changes
+- Security-sensitive changes
+- Changes to canonical domain models
+
+A full feature spec is generally NOT required for:
+
+- Typo fixes
+- Formatting
+- Comments
+- Documentation-only corrections
+- Trivial styling changes
+- Very small bug fixes that restore already-specified behavior
+- Dependency patch updates with no behavior change
+
+If uncertain whether a spec is required:
+
+CREATE THE SPEC.
+
+---
+
+# 4. Existing Spec First
+
+Before creating a new spec:
+
+Search:
+
+`specs/`
+
+Do not create duplicate specifications.
+
+If the feature already has a spec:
+
+READ IT.
+
+Then determine whether the request:
+
+A. Already fits the spec
+
+→ Implement according to the existing spec.
+
+B. Extends the spec
+
+→ Update the existing spec first.
+
+C. Conflicts with the spec
+
+→ STOP.
+
+Explain the conflict before implementation.
+
+D. Represents a separate feature
+
+→ Create a new spec.
+
+---
+
+# 5. Spec Naming
+
+Use:
+
+`specs/<number>-<feature-name>.md`
+
+Example:
+
+`specs/001-tax-domain.md`
+`specs/001-evidence.md`
+`specs/002-document-ingestion.md`
+`specs/003-form16-extraction.md`
+`specs/004-tax-calculation.md`
+`specs/005-itr-eligibility.md`
+
+Use lowercase kebab-case.
+
+---
+
+# 6. Required Spec Structure
+
+Every feature specification should use this structure:
+
+# Spec: <Feature Name>
+
+## Status
+
+DRAFT | READY | IN_PROGRESS | COMPLETED | DEPRECATED
+
+## Summary
+
+Short description of the feature.
+
+## Problem
+
+What problem are we solving?
+
+Why does it matter?
+
+## Goals
+
+What must this feature accomplish?
+
+## Non-Goals
+
+What is explicitly outside this feature?
+
+## Current Behavior
+
+How does the system work today?
+
+Use repository evidence where possible.
+
+## Proposed Behavior
+
+Describe the expected behavior after implementation.
+
+## User Flow
+
+Describe the user/system workflow.
+
+## Architecture
+
+Which components participate?
+
+Example:
+
+Input
+→ Service
+→ Domain
+→ Validation
+→ Persistence
+→ Output
+
+## Domain Model Impact
+
+Does this affect:
+
+- TaxCase
+- TaxFact
+- Evidence
+- Document
+- TaxCalculation
+- ITR
+- Filing state
+
+Document required changes.
+
+## API Impact
+
+Document:
+
+- endpoints
+- requests
+- responses
+- errors
+- authorization
+- idempotency
+
+If none:
+
+`No API changes.`
+
+## Database Impact
+
+Document:
+
+- tables
+- columns
+- indexes
+- migrations
+- backwards compatibility
+
+If none:
+
+`No database changes.`
+
+## AI Impact
+
+Document:
+
+- model
+- prompt
+- structured output
+- confidence
+- evidence
+- fallback
+- evaluation
+
+If none:
+
+`No AI changes.`
+
+## Tax Impact
+
+Document:
+
+- assessment year
+- tax rule
+- official source
+- calculation impact
+
+If none:
+
+`No tax-rule changes.`
+
+## Security & Privacy
+
+Consider:
+
+- PII
+- authorization
+- tenant isolation
+- logging
+- encryption
+- sensitive documents
+- external providers
+
+## Failure Modes
+
+What can fail?
+
+What should happen when it fails?
+
+## Edge Cases
+
+List important edge cases.
+
+## Observability
+
+What should be:
+
+- logged
+- measured
+- traced
+- alerted
+
+Do not log sensitive taxpayer data.
+
+## Acceptance Criteria
+
+Use explicit checkboxes.
+
+Example:
+
+- [ ] Form 16 can be uploaded.
+- [ ] Document type is detected.
+- [ ] Salary is extracted.
+- [ ] TDS is extracted.
+- [ ] Every material value contains evidence.
+- [ ] Missing values return UNKNOWN.
+- [ ] Low-confidence extraction requires review.
+- [ ] No tax calculation occurs in extraction layer.
+
+Acceptance criteria must be testable.
+
+Avoid vague criteria such as:
+
+- "works properly"
+- "good performance"
+- "handles errors"
+- "user friendly"
+
+## Test Strategy
+
+Define:
+
+### Unit Tests
+
+### Integration Tests
+
+### Regression Tests
+
+### Security Tests
+
+### AI Evaluation
+
+when applicable.
+
+## Rollout / Migration
+
+How should this safely reach production?
+
+Include migration/backfill/feature flag considerations where relevant.
+
+## Open Questions
+
+List unresolved decisions.
+
+Implementation must not begin while a critical open question remains unresolved.
+
+## Dependencies
+
+List internal/external dependencies.
+
+## Related ADRs
+
+Reference relevant architecture decisions.
+
+## Implementation Tasks
+
+Break the feature into small ordered tasks.
+
+Example:
+
+1. Add domain contracts.
+2. Add persistence.
+3. Implement extraction interface.
+4. Implement extraction.
+5. Add validation.
+6. Add evidence handling.
+7. Add tests.
+8. Add observability.
+
+---
+
+# 7. Spec Quality Gate
+
+Before implementation begins, verify the spec.
+
+The spec must answer:
+
+- What are we building?
+- Why?
+- What is not included?
+- How does it fit existing architecture?
+- What data changes?
+- What APIs change?
+- What can fail?
+- What are the security implications? (Lane A now, Lane B deferred by name — `docs/architecture/security-guardrails.md`. Taxpayer data cannot be `N/A`.)
+- How will we test it?
+- What proves completion?
+
+If these questions cannot be answered:
+
+DO NOT IMPLEMENT YET.
+
+Improve the specification first.
+
+---
+
+# 8. Architecture Validation
+
+Before marking a spec READY, compare it against:
+
+`PRODUCT_PLAN.md` and `MASTER_PLAN.md`
+
+The spec must preserve:
+
+Documents
+→ AI Extraction
+→ Evidence
+→ Canonical Tax Model
+→ Reconciliation
+→ Deterministic Tax Engine
+→ ITR Compiler
+→ Validation
+→ User Approval
+→ Filing
+
+If the proposed feature violates these boundaries:
+
+STOP.
+
+Do not implement it merely because the user requested it.
+
+Explain the architectural conflict and propose a compliant design.
+
+---
+
+# 9. Tax Safety Review
+
+If the spec affects tax behavior, explicitly verify:
+
+- Assessment year identified?
+- Tax rule versioned?
+- Authoritative source available?
+- Calculation deterministic?
+- Boundary conditions defined?
+- Regression tests defined?
+- Historical behavior protected?
+
+Never invent tax rules to complete a spec.
+
+Unverified rules must remain unresolved.
+
+---
+
+# 10. AI Safety Review
+
+If the feature uses AI, the spec must define:
+
+Input
+→ Model
+→ Structured Output
+→ Schema Validation
+→ Evidence Validation
+→ Domain Validation
+→ Accepted / Review / Rejected
+
+The spec must define what happens when the model:
+
+- hallucinates
+- returns malformed JSON
+- has low confidence
+- finds no value
+- finds multiple values
+- contradicts another document
+- times out
+- becomes unavailable
+
+"Ask the LLM and trust the result" is not an acceptable architecture.
+
+---
+
+# 11. Spec → Tasks → Plan
+
+After the spec is READY (and ADR accepted or not required):
+
+Break implementation into small tasks.
+
+Create files under:
+
+`tasks/active/`
+
+Example:
+
+`tasks/active/003-01-form16-domain-contract.md`
+`tasks/active/003-02-form16-classifier.md`
+`tasks/active/003-03-form16-extractor.md`
+`tasks/active/003-04-form16-evidence.md`
+`tasks/active/003-05-form16-tests.md`
+
+Each task must reference its parent spec.
+
+Example:
+
+`Spec: specs/003-form16-extraction.md`
+
+Then write one plan per task under `plans/`, using the same ID:
+
+`plans/003-01-form16-domain-contract.md`
+
+Do not implement a task until its plan exists.
+
+---
+
+# 12. Task Size
+
+Prefer tasks that:
+
+- have one primary responsibility
+- can be independently tested
+- produce a reviewable diff
+- do not modify unrelated systems
+
+Avoid tasks like:
+
+`Build complete tax filing AI`
+
+Prefer:
+
+`Implement Form16ExtractionResult contract`
+
+then:
+
+`Implement Form16 salary extraction`
+
+then:
+
+`Implement Form16 evidence validation`
+
+---
+
+# 13. Implementation Must Follow the Spec
+
+During implementation:
+
+DO NOT silently change requirements.
+
+If implementation reveals that the spec is incorrect or incomplete:
+
+STOP implementation.
+
+Update the spec first.
+
+Then continue.
+
+The rule is:
+
+Spec
+→ ADR (if required)
+→ Tasks
+→ Plan
+→ Code
+
+NOT:
+
+Code
+→ Rewrite spec to match whatever was built
+
+---
+
+# 14. No Spec Drift
+
+During implementation continuously compare behavior against:
+
+- Goals
+- Non-Goals
+- Architecture
+- Acceptance Criteria
+
+Do not add "nice to have" functionality unless it is added to the spec first.
+
+Avoid scope creep.
+
+---
+
+# 15. Acceptance Criteria Drive Tests
+
+Every acceptance criterion should have a corresponding verification method.
+
+Example:
+
+Acceptance criterion:
+
+- [ ] Low-confidence salary extraction requires review.
+
+Corresponding test:
+
+`should_mark_low_confidence_salary_as_needs_review`
+
+If an acceptance criterion cannot be tested automatically, document the manual verification procedure.
+
+---
+
+# 16. Completion Gate
+
+A feature is NOT complete merely because implementation exists.
+
+Before marking the spec COMPLETED:
+
+1. All acceptance criteria verified.
+2. Required tests pass.
+3. Typecheck passes.
+4. Lint passes.
+5. Relevant integration tests pass.
+6. Golden regression tests pass where applicable.
+7. Security implications reviewed.
+8. Observability implemented.
+9. Documentation updated.
+10. `git diff` reviewed.
+11. No unrelated changes.
+12. No unresolved critical open questions.
+
+Then update:
+
+`Status: COMPLETED`
+
+Move associated tasks from:
+
+`tasks/active/`
+
+to:
+
+`tasks/completed/`
+
+---
+
+# 17. Bug Fixes
+
+For a small bug that violates existing specified behavior:
+
+A new feature spec is not required.
+
+The task should reference the existing spec.
+
+For significant bugs caused by missing or incorrect requirements:
+
+Update the specification first.
+
+Then fix the implementation.
+
+Never change intended product behavior under the label of a bug fix without updating the spec.
+
+---
+
+# 18. Architectural Decisions
+
+If specification work introduces a significant architecture decision:
+
+Create:
+
+`docs/adr/NNNN-slug.md`
+
+Do this BEFORE implementation.
+
+The ADR should contain:
+
+- Context
+- Decision
+- Alternatives
+- Consequences
+- Status
+
+Reference the ADR from the spec.
+
+---
+
+# 19. Emergency Fixes
+
+Production incidents may require immediate mitigation.
+
+In that situation:
+
+1. Make the smallest safe mitigation.
+2. Do not bypass tax/security/filing safety gates.
+3. Create/update the relevant spec immediately after stabilization.
+4. Add regression tests.
+5. Document root cause.
+6. Create follow-up tasks.
+
+Emergency fixes are not permission to permanently bypass spec-driven development.
+
+---
+
+# 20. Final Rule
+
+Before writing production code for a feature, ask:
+
+"Where is the spec?"
+
+If the answer is:
+
+"There isn't one."
+
+STOP.
+
+Create the specification first.
+
+Then:
+
+SPEC (DRAFT)
+→ ADR (if required)
+→ SPEC READY
+→ TASKS
+→ PLAN
+→ IMPLEMENT
+→ TEST
+→ VERIFY AGAINST SPEC
+
+Never:
+
+REQUEST
+→ CODE

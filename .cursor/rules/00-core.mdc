@@ -1,0 +1,100 @@
+---
+alwaysApply: true
+---
+# Core Architecture
+
+The platform is AI-assisted, not AI-controlled.
+
+The architecture is:
+
+Documents
+→ AI extraction
+→ Evidence
+→ Canonical Tax Model
+→ Reconciliation
+→ Deterministic Tax Engine
+→ ITR Compiler
+→ Validation
+→ Human Approval
+→ Filing
+
+## Never violate these boundaries
+
+AI MUST NOT independently:
+
+- calculate final tax
+- silently resolve financial conflicts
+- decide final filing eligibility
+- generate unchecked filing data
+- submit a tax return
+
+## Material financial facts
+
+Every material financial fact MUST have:
+
+- source document
+- provenance
+- validation state
+
+## Uncertainty
+
+When information is uncertain:
+
+DO NOT GUESS.
+
+Use:
+
+- UNKNOWN
+- NEEDS_REVIEW
+- USER_CONFIRMATION
+
+## Tax calculations
+
+Tax calculations MUST be deterministic.
+
+Given:
+
+same input
++
+same assessment year
++
+same tax-rule version
+
+the output must be reproducible.
+
+## Filing
+
+Never allow:
+
+generated return
+→ automatic submission
+
+Required:
+
+generated return
+→ validation
+→ evidence verification
+→ conflict verification
+→ user approval
+→ submission
+
+## Assessment year
+
+Every tax calculation MUST have an explicit assessment year.
+
+Tax rules MUST be versioned.
+
+Never modify historical tax rules in place.
+
+## Security
+
+Never log:
+
+- PAN
+- Aadhaar
+- full bank details
+- tax documents
+- credentials
+- tokens
+- secrets
+

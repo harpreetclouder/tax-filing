@@ -1,0 +1,86 @@
+---
+description: "Safety rules for tax calculations, tax rules, TaxCase, ITR and filing"
+globs:
+  - "packages/tax-engine/**/*"
+  - "packages/tax-domain/**/*"
+  - "packages/itr-compiler/**/*"
+  - "rules/**/*"
+  - "schemas/itr/**/*"
+  - "services/filing/**/*"
+  - "specs/**/*"
+  - "tasks/**/*"
+  - "plans/**/*"
+  - "docs/adr/**/*"
+  - "docs/tax-rules/**/*"
+alwaysApply: false
+---
+
+# Tax Safety Rules
+
+## Deterministic calculation
+
+Never call an LLM to calculate final tax.
+
+Bad:
+
+calculateTaxWithLLM()
+
+Good:
+
+calculateTax({
+  assessmentYear,
+  regime,
+  taxCase
+})
+
+## Rules
+
+Tax rules must be:
+
+- explicit
+- versioned
+- tested
+- reproducible
+
+Never hardcode an assessment-year-specific rule without versioning.
+
+## Evidence
+
+Every material value must have evidence.
+
+## Conflicts
+
+Never silently resolve:
+
+Form 16 ≠ AIS
+
+or:
+
+AIS ≠ 26AS
+
+Preserve both values.
+
+Create a reconciliation conflict.
+
+## ITR
+
+ITR form selection must use deterministic eligibility rules.
+
+LLM output may explain but cannot override eligibility.
+
+## Filing
+
+Submission requires:
+
+- validation
+- evidence completeness
+- no unresolved material conflicts
+- user approval
+
+## Tests
+
+Tax calculations require exact expected results.
+
+Include boundary tests.
+
+Never weaken a tax test merely to make the implementation pass.
