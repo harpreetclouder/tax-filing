@@ -49,6 +49,6 @@ ADRs 0001–0003 are **Accepted**.
 
 `000-security-privacy` stays **DRAFT** (34 open questions; its own §43 gate is unmet). Lane A still applies.
 
-`packages/tax-domain` exists (`001-01` done). Official ITR-1/ITR-2 JSON schemas for AY 2026-27 are pinned under `schemas/itr/ay-2026-27/` (research only). Next: `001-02` fact-kind / income-head closed sets.
+`004`–`007` exist as **DRAFT** (`specs/004-reconciliation.md` … `007-validate-approve.md`). Not implementable. Next code still `001-04` then evidence / `002` / `003`.
 
 V1 exit remains downloadable ITR JSON (not Form 16, not API filing). Synthetic data only.

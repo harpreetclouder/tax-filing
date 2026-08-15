@@ -98,6 +98,25 @@ A material financial fact MUST NOT be `ACCEPTED` without evidence. How evidence 
 
 Extraction (`003`) may create `CANDIDATE`, `UNKNOWN`, or `NEEDS_REVIEW` only. It must not mark facts `ACCEPTED`.
 
+States change through an explicit function. Do not mutate a fact in place. Do not change `value` in a transition; a different value is a new fact and the old fact becomes `SUPERSEDED`.
+
+| From | Allowed next |
+|---|---|
+| `CANDIDATE` | `NEEDS_REVIEW`, `ACCEPTED`, `REJECTED`, `SUPERSEDED` |
+| `UNKNOWN` | `NEEDS_REVIEW`, `REJECTED`, `SUPERSEDED` |
+| `NEEDS_REVIEW` | `CANDIDATE`, `ACCEPTED`, `REJECTED`, `SUPERSEDED`, `UNKNOWN` |
+| `ACCEPTED` | `REJECTED`, `SUPERSEDED` |
+| `REJECTED` | none (retained) |
+| `SUPERSEDED` | none (retained) |
+
+`ACCEPTED` is rejected when:
+
+- the writer is extraction
+- `SALARY_GROSS` or `TDS` has empty `evidenceIds`
+- `value.type` is `UNKNOWN`
+
+`CANDIDATE_AUTO` from `001-review-policy` maps to `CANDIDATE` here. It is not `ACCEPTED`.
+
 ### Value
 
 Money facts (`SALARY_GROSS`, `TDS`) use ADR-0001:
@@ -257,6 +276,9 @@ These are spec-contract tests. Implement them with the first `001` tasks.
 - [x] Paise convert to integer rupees without floats; leftover paise are not dropped.
 - [x] `factId` is unique; two `SALARY_GROSS` facts may exist on one case.
 - [x] Application logs do not contain `amountMinor`.
+- [x] Extraction cannot create `ACCEPTED` facts (constructor + transition).
+- [x] `SALARY_GROSS` / `TDS` cannot become `ACCEPTED` without evidence.
+- [x] Invalid state transitions are rejected; `REJECTED` and `SUPERSEDED` facts are retained.
 
 ## Test Strategy
 

@@ -14,6 +14,8 @@ Example: spec `003` → `003-01-form16-classifier.md`
 
 Copy `TASK_TEMPLATE.md`.
 
+Queued READY-spec work is listed in `docs/architecture/v1-loop-backlog.md`. Do not add `004`–`007` tasks until those specs are READY.
+
 ## Rules
 
 - Create tasks only after the spec is `READY`.

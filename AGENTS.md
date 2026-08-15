@@ -71,10 +71,14 @@ The project is **past specification for V1 foundation**. Agents must not re-open
 | `001-review-policy` | READY | Yes, after task + plan |
 | `002-document-ingestion` | READY | Yes, after task + plan |
 | `003-form16-extraction` | READY | Yes, after task + plan |
+| `004-reconciliation` | DRAFT | No |
+| `005-tax-calculation` | DRAFT | No |
+| `006-itr-compiler` | DRAFT | No |
+| `007-validate-approve` | DRAFT | No |
 
 ADRs **0001** (paise), **0002** (evidence graph), **0003** (composite review) are **Accepted**.
 
-Do not implement `004`–`007`. Those specs do not exist.
+Do not implement `004`–`007`. Those specs are **DRAFT**.
 
 ## How to implement
 

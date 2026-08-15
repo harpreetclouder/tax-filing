@@ -110,9 +110,38 @@ Research: `docs/architecture/itr-json-ay-2026-27-research.md`. Envelope `{ ITR: 
 
 Next: `001-02` fact-kind / income-head closed sets.
 
-### Not started
+## 2026-08-16 — 001-02 fact-kind closed sets
 
-- `001-02`–`001-04`, then evidence / review / `002` / `003`
-- ITR JSON compiler (`004`–`007` specs do not exist)
+Catalogs: four first-slice kinds, four categories, five s. 14 heads. `SALARY_GROSS` must be INCOME/SALARIES; TDS is TAX_CREDIT; unknown kinds rejected. 31 tests passed.
+
+Next: `001-03` state transitions.
+
+## 2026-08-16 — 001-03 fact state transitions
+
+Immutable `transitionFact` / `supersedeFact`. Extraction cannot `ACCEPTED`. Salary/TDS `ACCEPTED` needs `evidenceIds`. `REJECTED`/`SUPERSEDED` retained. 40 tests passed.
+
+Next: `001-04` remaining unit tests for `001` ACs (many already covered).
+
+## 2026-08-16 — V1 loop task backlog
+
+Queued READY-spec tasks in `tasks/active/` for evidence, review-policy, documents, Form 16 parser (`001-04`, `001e-*`, `001r-*`, `002-*`, `003-*`). Map: `docs/architecture/v1-loop-backlog.md`.
+
+Did **not** create `004`–`007` tasks (no specs). Bank CSV/PDF extractors not in `002` yet.
+
+## 2026-08-16 — DRAFT specs 004–007
+
+Added DRAFT (not READY, no tasks/code):
+
+- `004-reconciliation` — Conflict records; no averaging; two employers not merged
+- `005-tax-calculation` — Versioned engine; **rates not invented**
+- `006-itr-compiler` — Official schema map; no submit; no Aadhaar
+- `007-validate-approve` — Schema + approval + download; no portal API
+
+Critical open questions keep them DRAFT (tax rates, Digest, identity fields, validation-rule transcription).
+
+### Not started (implementation)
+
+- `001-04` then `001e` → `001r` → `002` → `003`
+- Specs `004`–`007` (reconciliation, tax, ITR JSON, approval)
 - Git commits
 - `000` Lane B / production-data gate
