@@ -1,0 +1,25 @@
+{
+  "name": "@tax-platform/scenario-evals",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tax-platform/form16-extraction": "*",
+    "@tax-platform/itr-compiler": "*",
+    "@tax-platform/reconciliation": "*",
+    "@tax-platform/tax-domain": "*",
+    "@tax-platform/tax-engine": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "catalog": "packages/scenario-evals/src/catalog.ts",
+  "syntheticOnly": true,
+  "ids": [
+    "UC-1",
+    "UC-2",
+    "UC-3",
+    "UC-4",
+    "UC-5",
+    "UC-6",
+    "SLAB-12L",
+    "SLAB-12L-PLUS",
+    "SLAB-24L",
+    "SLAB-OLD-10L",
+    "EXTRACT-AIS",
+    "PAISE-REMAINDER"
+  ]
+}

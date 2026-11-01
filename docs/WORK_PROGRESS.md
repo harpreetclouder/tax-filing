@@ -263,6 +263,14 @@ Refuses OPEN MATERIAL conflicts, UNKNOWN regime, missing DOB, missing/unknown pi
 
 21 package tests. Workspace 205 tests. Spec `006` Status COMPLETED for the ITR-1 READY bar. Identity and refund bank are compile inputs in this package, not full `010`/`012` packages. Next: `007` validate/approve (or `006-05` ITR-2 later).
 
+## 2026-11-01 — 014 scenario evals COMPLETED
+
+`packages/scenario-evals`: synthetic catalog UC-1…UC-6 + cited slabs (`SLAB-12L`, `SLAB-12L-PLUS`, `SLAB-24L`, `SLAB-OLD-10L`, `EXTRACT-AIS`, `PAISE-REMAINDER`). Runner scores extract → reconcile → calculate → compile with exact `amountMinor`. `npm run eval` is the gate. Report rates: extractExact / taxExact / schemaValid / refusalAccuracy all 1. Last-run JSON under `evaluation/regression/` (gitignored) omits PAN/Aadhaar/account/page text.
+
+UC-3 records current engine: `BANK_INTEREST` is not in TI. UC-5 compile is `INELIGIBLE` (no ITR-2). No real taxpayer files.
+
+5 package tests. Workspace 210 tests. Spec `014` Status COMPLETED. Next: `007` validate/approve.
+
 ### Not started (implementation)
 
 - `007` (task+plan per slice)

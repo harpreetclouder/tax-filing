@@ -6,7 +6,8 @@
   ],
   "scripts": {
     "test": "npm test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "eval": "npm test --workspace=@tax-platform/scenario-evals"
   },
   "engines": {
     "node": ">=20"

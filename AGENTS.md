@@ -81,6 +81,7 @@ The project is **past specification for V1 loop (except Lane B and submit)**. Ag
 | `011-bank-interest-extraction` | READY | Yes, after task + plan |
 | `012-refund-bank-account` | READY | Yes, after task + plan |
 | `013-official-filing` | DRAFT | No (no official API pin; after JSON) |
+| `014-scenario-evals` | COMPLETED | Synthetic UC/slab evals. `packages/scenario-evals`. `npm run eval`. |
 
 ADRs **0001** (paise), **0002** (evidence graph), **0003** (composite review), **0004** (tax rules as data) are **Accepted**.
 

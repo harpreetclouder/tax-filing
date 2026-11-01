@@ -25,6 +25,7 @@ API filing is after JSON.
 | `004-01`–`004-05` | Done (`packages/reconciliation`) |
 | `005-01`–`005-07` | Done (`packages/tax-engine`, pack `itd-help-salaried-v1`) |
 | `006-01`–`006-04`, `006-06` | Done (`packages/itr-compiler`, ITR-1). `006-05` ITR-2 later |
+| `014-01`–`014-03` | Done (`packages/scenario-evals`). Synthetic UC-1…UC-6 + cited slabs. `npm run eval` |
 | AY 2026-27 ITR schemas | Research only (`schemas/itr/ay-2026-27/`) |
 | Parser cascade (rules first, tiny LLM last) | Specified in `003`, not built |
 
@@ -84,6 +85,7 @@ Create after `001`–`006` ITR-1 types exist, one plan per task.
 | `006-itr-compiler` | COMPLETED ITR-1 (`packages/itr-compiler`); `006-05` ITR-2 later |
 | `007`–`012` | READY |
 | `013-official-filing` | DRAFT — no official API pin |
+| `014-scenario-evals` | COMPLETED (`packages/scenario-evals`) |
 | `000-security-privacy` | DRAFT — Lane B |
 
 Do not skip `001-04`. Do not implement `013` or `000`.

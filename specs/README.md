@@ -46,6 +46,7 @@ Copy `SPEC_TEMPLATE.md`.
 | [011-bank-interest-extraction](011-bank-interest-extraction.md) | READY | Interest certificate. |
 | [012-refund-bank-account](012-refund-bank-account.md) | READY | ITR Refund bank. User entry. |
 | [013-official-filing](013-official-filing.md) | DRAFT | ITD submit. No API pin. |
+| [014-scenario-evals](014-scenario-evals.md) | COMPLETED | Synthetic catalog + `npm run eval` (`packages/scenario-evals`). |
 
 Not specified yet (PRODUCT_PLAN later): dividend, capital gains/broker, salary slips, rent/insurance, upload UX, chapter VIA deductions.
 
