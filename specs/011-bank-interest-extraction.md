@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+COMPLETED
 
 V1 extracts **interest certificates** only (`INTEREST_CERTIFICATE`). Kind `BANK_INTEREST` is in `001`. `BANK_STATEMENT` stays reserved on `002`. Labeled totals only. TDS-on-interest out of this bar. ADR: none.
 
@@ -126,14 +126,14 @@ Waiver: none.
 
 ## Acceptance Criteria
 
-- [ ] `002` contains the two new types before implementation tasks.
-- [ ] `BANK_INTEREST` exists in `001` before implementation tasks.
-- [ ] Labeled interest → paise candidates with Evidence.
-- [ ] Unlabeled statements do not invent interest.
-- [ ] No full account number on TaxFact or in logs.
-- [ ] No `ACCEPTED` from extraction.
-- [ ] No whole-file LLM.
-- [ ] No tax-rule invention (80TTA etc.).
+- [x] `002` contains the two new types before implementation tasks.
+- [x] `BANK_INTEREST` exists in `001` before implementation tasks.
+- [x] Labeled interest → paise candidates with Evidence.
+- [x] Unlabeled statements do not invent interest.
+- [x] No full account number on TaxFact or in logs.
+- [x] No `ACCEPTED` from extraction.
+- [x] No whole-file LLM.
+- [x] No tax-rule invention (80TTA etc.).
 
 ## Test Strategy
 

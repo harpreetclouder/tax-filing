@@ -11,7 +11,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@tax-platform/ais-extraction": "*",
+    "@tax-platform/bank-interest-extraction": "*",
     "@tax-platform/form16-extraction": "*",
+    "@tax-platform/form26as-extraction": "*",
     "@tax-platform/itr-compiler": "*",
     "@tax-platform/reconciliation": "*",
     "@tax-platform/tax-domain": "*",

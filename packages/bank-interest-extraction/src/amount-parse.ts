@@ -1,0 +1,47 @@
+import { PAISE_PER_INR } from "@tax-platform/tax-domain";
+import { reject } from "./errors.js";
+
+const LABELED_INR =
+  /^(?:₹)?(\d{1,3}(?:,\d{2})*(?:,\d{3})*|\d+)(?:\.(\d{1,2}))?$/;
+
+export function parseLabeledInrToPaise(raw: string): number | null {
+  if (typeof raw !== "string") {
+    return null;
+  }
+  const cleaned = raw.trim().replace(/\s+/g, "");
+  if (cleaned.length === 0) {
+    return null;
+  }
+  if (/[eE]/.test(cleaned) || cleaned.includes("+") || cleaned.startsWith("-")) {
+    return null;
+  }
+  if ((cleaned.match(/\./g) ?? []).length > 1) {
+    return null;
+  }
+  const match = LABELED_INR.exec(cleaned);
+  if (!match) {
+    return null;
+  }
+  const wholeDigits = match[1]!.replace(/,/g, "");
+  if (!/^\d+$/.test(wholeDigits)) {
+    return null;
+  }
+  const rupees = Number.parseInt(wholeDigits, 10);
+  if (!Number.isSafeInteger(rupees) || rupees < 0) {
+    return null;
+  }
+  let paisePart = 0;
+  const frac = match[2];
+  if (frac !== undefined) {
+    paisePart = Number.parseInt(frac.padEnd(2, "0"), 10);
+  }
+  return rupees * PAISE_PER_INR + paisePart;
+}
+
+export function assertParseLabeledInrToPaise(raw: string): number {
+  const value = parseLabeledInrToPaise(raw);
+  if (value === null) {
+    reject("AMOUNT_PARSE", "labeled INR amount could not be parsed to paise");
+  }
+  return value;
+}

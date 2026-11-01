@@ -289,11 +289,21 @@ UC-3 records current engine: `BANK_INTEREST` is not in TI. UC-5 compile is `INEL
 
 15 package tests. Workspace 264 tests. Spec `009` Status COMPLETED. Next: `010` taxpayer identity or `011` bank interest or `012` refund bank.
 
+## 2026-11-02 — 010 / 011 / 012 COMPLETED + evals
+
+`packages/taxpayer-identity`: USER_ENTRY identity, schema address keys, PAN/DOB/enum checks, no Aadhaar, extraction cannot ACCEPTED, compile blocks INCOMPLETE.
+
+`packages/bank-interest-extraction`: interest-certificate rules extract; unlabeled statements do not invent interest; CSV in code; no full account on facts/logs; no 80TTA.
+
+`packages/refund-bank`: schema IFSC/account/type; dual `UseForRefund` → NEEDS_REVIEW; empty blocks 006 compile and 007 download.
+
+`npm run eval` catalog is 17 scenarios (was 12): added EXTRACT-AIS-LABELED, EXTRACT-26AS, EXTRACT-INTEREST, IDENTITY-INCOMPLETE, REFUND-INCOMPLETE. Rates remain 1.
+
+Workspace 283 tests. Next implementable: `006-05` ITR-2. Still blocked: `000`, `013`.
+
 ### Not started (implementation)
 
 - `006-05` ITR-2 (follow-on)
-- `010` / `012` full packages (compiler and 007 already consume their input shapes)
-- `011` interest extractor (READY)
 - Production gateway / policyPack retrieval (blocked on `000` + ADR-0005)
 - `013` / Lane B
 - Git commits

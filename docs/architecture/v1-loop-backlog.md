@@ -29,6 +29,9 @@ API filing is after JSON.
 | `007-01`–`007-06` | Done (`packages/validate-approve`). Schema + approve + download. No submit. |
 | `008-01`–`008-05` | Done (`packages/ais-extraction`). Labeled AIS salary/TDS. No LLM. |
 | `009-01`–`009-05` | Done (`packages/form26as-extraction`). Labeled 26AS TDS rows. No sum. |
+| `010-01`–`010-05` | Done (`packages/taxpayer-identity`) |
+| `011-01`–`011-04` | Done (`packages/bank-interest-extraction`) |
+| `012-01`–`012-04` | Done (`packages/refund-bank`) |
 | AY 2026-27 ITR schemas | Research only (`schemas/itr/ay-2026-27/`) |
 | Parser cascade (rules first, tiny LLM last) | Specified in `003`, not built |
 
@@ -89,7 +92,9 @@ Create after `001`–`006` ITR-1 types exist, one plan per task.
 | `007-validate-approve` | COMPLETED (`packages/validate-approve`) |
 | `008-ais-extraction` | COMPLETED (`packages/ais-extraction`) |
 | `009-form26as-extraction` | COMPLETED (`packages/form26as-extraction`) |
-| `010`–`012` | READY |
+| `010-taxpayer-identity` | COMPLETED (`packages/taxpayer-identity`) |
+| `011-bank-interest-extraction` | COMPLETED (`packages/bank-interest-extraction`) |
+| `012-refund-bank-account` | COMPLETED (`packages/refund-bank`) |
 | `013-official-filing` | DRAFT — no official API pin |
 | `014-scenario-evals` | COMPLETED (`packages/scenario-evals`) |
 | `000-security-privacy` | DRAFT — Lane B |

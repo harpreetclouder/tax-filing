@@ -77,9 +77,9 @@ The project is **past specification for V1 loop (except Lane B and submit)**. Ag
 | `007-validate-approve` | COMPLETED | Schema + approve + download. `packages/validate-approve`. |
 | `008-ais-extraction` | COMPLETED | AIS labeled salary/TDS. `packages/ais-extraction`. |
 | `009-form26as-extraction` | COMPLETED | 26AS labeled TDS. `packages/form26as-extraction`. |
-| `010-taxpayer-identity` | READY | Yes, after task + plan |
-| `011-bank-interest-extraction` | READY | Yes, after task + plan |
-| `012-refund-bank-account` | READY | Yes, after task + plan |
+| `010-taxpayer-identity` | COMPLETED | USER_ENTRY identity. `packages/taxpayer-identity`. |
+| `011-bank-interest-extraction` | COMPLETED | Interest certificate. `packages/bank-interest-extraction`. |
+| `012-refund-bank-account` | COMPLETED | Refund bank. `packages/refund-bank`. |
 | `013-official-filing` | DRAFT | No (no official API pin; after JSON) |
 | `014-scenario-evals` | COMPLETED | Synthetic UC/slab evals. `packages/scenario-evals`. `npm run eval`. |
 

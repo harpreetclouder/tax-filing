@@ -1,3 +1,6 @@
+import { extractAis } from "@tax-platform/ais-extraction";
+import { extractBankInterest } from "@tax-platform/bank-interest-extraction";
+import { extractForm26As } from "@tax-platform/form26as-extraction";
 import { extractForm16 } from "@tax-platform/form16-extraction";
 import { compileItr1, validateItr1Schema } from "@tax-platform/itr-compiler";
 import { detectConflicts, type Conflict } from "@tax-platform/reconciliation";
@@ -51,17 +54,23 @@ export function runScenario(scenario: Scenario): ScenarioRun {
 
   if (scenario.stages.includes("extract") && scenario.expectedExtract !== undefined) {
     const pages = scenario.pageTexts === undefined ? [] : [...scenario.pageTexts];
-    const extracted = extractForm16({
-      taxCase,
-      documentId: `doc-${scenario.id}`,
-      pageTexts: pages,
-    });
+    const documentId = `doc-${scenario.id}`;
+    const extracted =
+      scenario.extractor === "ais"
+        ? extractAis({ taxCase, documentId, pageTexts: pages })
+        : scenario.extractor === "form26as"
+          ? extractForm26As({ taxCase, documentId, pageTexts: pages })
+          : scenario.extractor === "interest"
+            ? extractBankInterest({ taxCase, documentId, pageTexts: pages })
+            : extractForm16({ taxCase, documentId, pageTexts: pages });
     const salary = extracted.facts.find((fact) => fact.kind === "SALARY_GROSS");
     const tds = extracted.facts.find((fact) => fact.kind === "TDS");
+    const interest = extracted.facts.find((fact) => fact.kind === "BANK_INTEREST");
     const actual: {
       documentType: string;
       salaryPaise?: number;
       tdsPaise?: number;
+      interestPaise?: number;
       failureClass?: string;
     } = {
       documentType: extracted.classification.documentType,
@@ -73,6 +82,10 @@ export function runScenario(scenario: Scenario): ScenarioRun {
     const tdsPaise = moneyOf(tds);
     if (tdsPaise !== undefined) {
       actual.tdsPaise = tdsPaise;
+    }
+    const interestPaise = moneyOf(interest);
+    if (interestPaise !== undefined) {
+      actual.interestPaise = interestPaise;
     }
     if (extracted.failure !== undefined) {
       actual.failureClass = extracted.failure.failureClass;
@@ -149,16 +162,21 @@ export function runScenario(scenario: Scenario): ScenarioRun {
       });
     } else {
       try {
-        const payload = compileItr1({
+        const compileInput: Parameters<typeof compileItr1>[0] = {
           taxCase,
           conflicts,
           calculation,
           residentialStatus: "RESIDENT",
-          identity: identityFor(taxCase.caseId),
-          refundBank: refundBank(),
           verification: { fatherName: "Father Name", place: "Delhi" },
           jsonCreationDate: "2026-04-15",
-        });
+        };
+        if (scenario.skipIdentity !== true) {
+          compileInput.identity = identityFor(taxCase.caseId);
+        }
+        if (scenario.skipRefund !== true) {
+          compileInput.refundBank = refundBank();
+        }
+        const payload = compileItr1(compileInput);
         stages.push(
           scoreCompile(scenario.expectedCompile, {
             outcome: "ok",

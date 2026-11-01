@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+COMPLETED
 
 `TaxpayerIdentity` aggregate (not TaxFacts). USER_ENTRY only. Address required keys transcribed from ITR-1 schema. ITR-1 only. No Aadhaar. ADR: none.
 
@@ -125,13 +125,13 @@ Waiver: none.
 
 ## Acceptance Criteria
 
-- [ ] Incomplete identity blocks `006` (contract test once both exist).
-- [ ] PAN stored only if schema pattern matches.
-- [ ] No `AadhaarCardNo` on the domain type.
-- [ ] USER_ENTRY evidence on accepted identity fields.
-- [ ] Extraction cannot ACCEPTED identity.
-- [ ] Logs omit PAN, DOB, address, name.
-- [ ] Address keys are copied from vendored schema, not invented.
+- [x] Incomplete identity blocks `006` (contract test once both exist).
+- [x] PAN stored only if schema pattern matches.
+- [x] No `AadhaarCardNo` on the domain type.
+- [x] USER_ENTRY evidence on accepted identity fields.
+- [x] Extraction cannot ACCEPTED identity.
+- [x] Logs omit PAN, DOB, address, name.
+- [x] Address keys are copied from vendored schema, not invented.
 
 ## Test Strategy
 

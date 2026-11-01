@@ -1,3 +1,6 @@
+import { SYNTHETIC_AIS_PAGES as SYNTHETIC_AIS_LABELED_PAGES } from "@tax-platform/ais-extraction";
+import { SYNTHETIC_INTEREST_PAGES } from "@tax-platform/bank-interest-extraction";
+import { SYNTHETIC_FORM26AS_PAGES } from "@tax-platform/form26as-extraction";
 import {
   SYNTHETIC_AIS_PAGES,
   SYNTHETIC_FORM16_PAGES,
@@ -23,17 +26,24 @@ export const SCENARIO_IDS = [
   "SLAB-24L",
   "SLAB-OLD-10L",
   "EXTRACT-AIS",
+  "EXTRACT-AIS-LABELED",
+  "EXTRACT-26AS",
+  "EXTRACT-INTEREST",
+  "IDENTITY-INCOMPLETE",
+  "REFUND-INCOMPLETE",
   "PAISE-REMAINDER",
 ] as const;
 
 export type ScenarioId = (typeof SCENARIO_IDS)[number];
 
 export type StageName = "extract" | "reconcile" | "calculate" | "compile";
+export type ExtractorName = "form16" | "ais" | "form26as" | "interest";
 
 export type ExpectedExtract = {
   documentType: string;
   salaryPaise?: number;
   tdsPaise?: number;
+  interestPaise?: number;
   failureClass?: string;
 };
 
@@ -61,11 +71,13 @@ export type Scenario = {
   id: ScenarioId;
   title: string;
   stages: readonly StageName[];
+  extractor?: ExtractorName;
   pageTexts?: readonly string[];
   buildCase: () => TaxCase;
   salaryEmployerByFactId?: Record<string, string>;
   dateOfBirth?: string;
   skipIdentity?: boolean;
+  skipRefund?: boolean;
   leftoverSalaryPaise?: number;
   expectedExtract?: ExpectedExtract;
   expectedReconcile?: ExpectedReconcile;
@@ -245,6 +257,49 @@ export const SCENARIOS: readonly Scenario[] = [
     pageTexts: SYNTHETIC_AIS_PAGES,
     buildCase: () => openCase("case-ais"),
     expectedExtract: { documentType: "UNKNOWN", failureClass: "NOT_FORM_16" },
+  },
+  {
+    id: "EXTRACT-AIS-LABELED",
+    title: "Labeled AIS salary/TDS exact paise",
+    stages: ["extract"],
+    extractor: "ais",
+    pageTexts: SYNTHETIC_AIS_LABELED_PAGES,
+    buildCase: () => openCase("case-ais-labeled"),
+    expectedExtract: { documentType: "AIS", salaryPaise: 120_000_000, tdsPaise: 12_000_000 },
+  },
+  {
+    id: "EXTRACT-26AS",
+    title: "Labeled 26AS TDS exact paise",
+    stages: ["extract"],
+    extractor: "form26as",
+    pageTexts: SYNTHETIC_FORM26AS_PAGES,
+    buildCase: () => openCase("case-26as"),
+    expectedExtract: { documentType: "FORM_26AS", tdsPaise: 5_000_000 },
+  },
+  {
+    id: "EXTRACT-INTEREST",
+    title: "Labeled interest certificate exact paise",
+    stages: ["extract"],
+    extractor: "interest",
+    pageTexts: SYNTHETIC_INTEREST_PAGES,
+    buildCase: () => openCase("case-int"),
+    expectedExtract: { documentType: "INTEREST_CERTIFICATE", interestPaise: 5_000_000 },
+  },
+  {
+    id: "IDENTITY-INCOMPLETE",
+    title: "Incomplete identity blocks ITR compile",
+    stages: ["compile"],
+    skipIdentity: true,
+    buildCase: () => salaryCase("case-id-miss", 1_200_000),
+    expectedCompile: { outcome: "refuse", refusalCode: "INCOMPLETE_IDENTITY" },
+  },
+  {
+    id: "REFUND-INCOMPLETE",
+    title: "Incomplete refund bank blocks ITR compile",
+    stages: ["compile"],
+    skipRefund: true,
+    buildCase: () => salaryCase("case-ref-miss", 1_200_000),
+    expectedCompile: { outcome: "refuse", refusalCode: "INCOMPLETE_REFUND" },
   },
   {
     id: "PAISE-REMAINDER",

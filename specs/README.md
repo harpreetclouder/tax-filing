@@ -42,9 +42,9 @@ Copy `SPEC_TEMPLATE.md`.
 | [007-validate-approve](007-validate-approve.md) | COMPLETED | Schema + approve + download (`packages/validate-approve`). No submit. |
 | [008-ais-extraction](008-ais-extraction.md) | COMPLETED | AIS labeled salary/TDS (`packages/ais-extraction`). |
 | [009-form26as-extraction](009-form26as-extraction.md) | COMPLETED | 26AS labeled TDS (`packages/form26as-extraction`). |
-| [010-taxpayer-identity](010-taxpayer-identity.md) | READY | ITR PersonalInfo. No Aadhaar. |
-| [011-bank-interest-extraction](011-bank-interest-extraction.md) | READY | Interest certificate. |
-| [012-refund-bank-account](012-refund-bank-account.md) | READY | ITR Refund bank. User entry. |
+| [010-taxpayer-identity](010-taxpayer-identity.md) | COMPLETED | USER_ENTRY identity (`packages/taxpayer-identity`). |
+| [011-bank-interest-extraction](011-bank-interest-extraction.md) | COMPLETED | Interest certificate (`packages/bank-interest-extraction`). |
+| [012-refund-bank-account](012-refund-bank-account.md) | COMPLETED | Refund bank (`packages/refund-bank`). |
 | [013-official-filing](013-official-filing.md) | DRAFT | ITD submit. No API pin. |
 | [014-scenario-evals](014-scenario-evals.md) | COMPLETED | Synthetic catalog + `npm run eval` (`packages/scenario-evals`). |
 

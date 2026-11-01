@@ -20,6 +20,7 @@ export function scoreExtract(
     documentType: string;
     salaryPaise?: number;
     tdsPaise?: number;
+    interestPaise?: number;
     failureClass?: string;
   },
 ): StageScore {
@@ -27,6 +28,7 @@ export function scoreExtract(
     actual.documentType === expected.documentType &&
     eq(expected.salaryPaise, actual.salaryPaise) &&
     eq(expected.tdsPaise, actual.tdsPaise) &&
+    eq(expected.interestPaise, actual.interestPaise) &&
     (expected.failureClass === undefined || actual.failureClass === expected.failureClass);
   return {
     stage: "extract",

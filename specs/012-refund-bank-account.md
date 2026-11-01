@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+COMPLETED
 
 ITR-1 `BankDetailType` only. Aggregate `RefundBankAccount`. Bank name is a user string. USER_ENTRY. ADR: none.
 
@@ -109,12 +109,12 @@ Waiver: none.
 
 ## Acceptance Criteria
 
-- [ ] Schema-required bank fields owned here, not in `011`.
-- [ ] Invalid IFSC/account rejected.
-- [ ] Missing refund row blocks `007` download contract (once both exist).
-- [ ] Dual refund flags → NEEDS_REVIEW.
-- [ ] Logs omit full account and IFSC.
-- [ ] No LLM-filled account.
+- [x] Schema-required bank fields owned here, not in `011`.
+- [x] Invalid IFSC/account rejected.
+- [x] Missing refund row blocks `007` download contract (once both exist).
+- [x] Dual refund flags → NEEDS_REVIEW.
+- [x] Logs omit full account and IFSC.
+- [x] No LLM-filled account.
 
 ## Test Strategy
 
