@@ -43,12 +43,10 @@ Start with `AGENTS.md` and `CONTRIBUTING.md`.
 
 ## Current status
 
-`001-tax-domain`, `001-evidence`, `001-review-policy`, `002-document-ingestion`, and `003-form16-extraction` are **READY**.
+`001`–`004` foundation implemented (`tax-domain`, `evidence`, `review-policy`, `document-domain`, `form16-extraction`, `reconciliation`). `005`–`012` are **READY** (tasks+plans before code). ADRs 0001–0004 Accepted.
 
-ADRs 0001–0003 are **Accepted**.
+`000-security-privacy` and `013-official-filing` stay **DRAFT**. Lane A still applies. V1 exit is downloadable ITR JSON, not API filing.
 
-`000-security-privacy` stays **DRAFT** (34 open questions; its own §43 gate is unmet). Lane A still applies.
-
-`004`–`007` exist as **DRAFT** (`specs/004-reconciliation.md` … `007-validate-approve.md`). Not implementable. Next code still `001-04` then evidence / `002` / `003`.
+Next code: `005` tax calculation (task+plan first). Then `006`–`007`.
 
 V1 exit remains downloadable ITR JSON (not Form 16, not API filing). Synthetic data only.

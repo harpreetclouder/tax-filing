@@ -2,13 +2,11 @@
 
 ## Status
 
-READY
+COMPLETED
 
-Prerequisites READY: `001-tax-domain`, `001-evidence`, `001-review-policy`, `002-document-ingestion`. ADRs 0001–0003 Accepted.
+Implemented in `packages/form16-extraction` (`003-01`–`003-06`). Prerequisites: `001-tax-domain`, `001-evidence`, `001-review-policy`, `002-document-ingestion`. ADRs 0001–0003 Accepted.
 
-Lane A binds. `000-security-privacy` remains DRAFT (Lane B deferred).
-
-Tasks may be created. Production code only after a task file and its plan exist.
+Lane A binds. `000-security-privacy` remains DRAFT (Lane B deferred). Optional LLM classify fallback and OCR vendor remain out of scope (rules path shipped).
 
 ## Summary
 
@@ -169,28 +167,26 @@ Do not log taxpayer PII or document contents.
 
 ## Acceptance Criteria
 
-- [ ] Valid Form 16 classified correctly.
-- [ ] Salary extracted exactly.
-- [ ] TDS extracted exactly.
-- [ ] Assessment year extracted.
-- [ ] Every material field has evidence.
-- [ ] Missing values produce UNKNOWN.
-- [ ] Malformed documents do not crash the pipeline.
-- [ ] No tax calculation occurs in this layer.
-- [ ] No ITR generation or filing occurs in this layer.
+- [x] Valid Form 16 classified correctly.
+- [x] Salary extracted exactly.
+- [x] TDS extracted exactly.
+- [x] Assessment year extracted.
+- [x] Every material field has evidence.
+- [x] Missing values produce UNKNOWN.
+- [x] Malformed documents do not crash the pipeline.
+- [x] No tax calculation occurs in this layer.
+- [x] No ITR generation or filing occurs in this layer.
 
-These criteria cannot pass until tests and fixtures exist under later tasks.
-
-- [ ] Valid Form 16 classified as `FORM_16` by the rules baseline.
-- [ ] Non-Form-16 fixtures (`AIS`, `FORM_26AS`, unknown) are not extracted as Form 16.
-- [ ] `SALARY_GROSS` and `TDS` extracted as integer paise when present.
-- [ ] Assessment year and employer extracted or `UNKNOWN`.
-- [ ] Every material claimed amount has Evidence.
-- [ ] Missing values produce `UNKNOWN` (no guess, no component sum).
-- [ ] Malformed documents do not crash the pipeline.
-- [ ] No tax calculation, ITR, or filing in this layer.
-- [ ] No `ACCEPTED` facts from this layer.
-- [ ] No PII in logs.
+- [x] Valid Form 16 classified as `FORM_16` by the rules baseline.
+- [x] Non-Form-16 fixtures (`AIS`, `FORM_26AS`, unknown) are not extracted as Form 16.
+- [x] `SALARY_GROSS` and `TDS` extracted as integer paise when present.
+- [x] Assessment year and employer extracted or `UNKNOWN`.
+- [x] Every material claimed amount has Evidence.
+- [x] Missing values produce `UNKNOWN` (no guess, no component sum).
+- [x] Malformed documents do not crash the pipeline.
+- [x] No tax calculation, ITR, or filing in this layer.
+- [x] No `ACCEPTED` facts from this layer.
+- [x] No PII in logs.
 
 ## Test Strategy
 

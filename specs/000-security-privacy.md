@@ -1316,6 +1316,12 @@ These questions must be resolved before this specification becomes READY.
 27. What contractual/DPA requirements apply?
 28. What is the approved fallback if a provider is unavailable?
 29. How will prompt-injection isolation be implemented?
+29a. Confirm document-gate + LLM-gateway design (`docs/architecture/document-gate-llm-gateway-design.md`) and Accept ADR-0005 only when this spec is READY.
+29b. Which `policyProfile` values are in force for IN vs international (provisioned; legal review required)?
+29c. SecureIntakeChannel encryption/KMS details for “need more docs” uploads (our path only; never vendor-as-upload)?
+29d. Compliance retrieval sources, cadence, and notify channel for DPDP / international profiles (see document-gate design §9)?
+29e. Who Accepts a `policyPackVersion`, and confirm in-flight filings keep pinned pack until re-validate?
+29f. Filing verification checker set ownership under `007` (fail-closed list)?
 
 ## Operations
 

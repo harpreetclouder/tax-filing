@@ -31,6 +31,8 @@ Copy `ADR_TEMPLATE.md`. Status must be `Accepted` before dependent implementatio
 | [0001-inr-integer-paise](0001-inr-integer-paise.md) | Accepted | 001-tax-domain |
 | [0002-evidence-topology](0002-evidence-topology.md) | Accepted | 001-evidence |
 | [0003-composite-review-policy](0003-composite-review-policy.md) | Accepted | 001-review-policy |
+| [0004-tax-rules-as-data](0004-tax-rules-as-data.md) | Accepted | 005-tax-calculation |
+| [0005-llm-gateway](0005-llm-gateway.md) | Proposed | 000-security-privacy (DRAFT) + document-gate design |
 
 ## Order
 

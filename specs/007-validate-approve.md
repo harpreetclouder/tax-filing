@@ -2,9 +2,11 @@
 
 ## Status
 
-DRAFT
+READY
 
-Do not create tasks, plans, or production code from this spec.
+READY bar: JSON Schema + platform gates + taxpayer approval + download. Full CBDT validation-PDF transcription is incremental (`007-03`), not a READY blocker. Prep states are **not** `TaxCase.status` (no ADR). Approver: taxpayer. Refund bank: `012`.
+
+Tasks may be created. Production code only after a task file and its plan exist.
 
 ## Summary
 
@@ -25,7 +27,7 @@ A generated return must not be treated as filed. MASTER_PLAN requires: generated
 
 ## Non-Goals
 
-- e-Filing API / ERI submit (later spec)
+- e-Filing API / ERI submit (`013`)
 - Implementing the entire CBDT validation-rule PDF before rules are transcribed with citations
 - Tax engine (`005`)
 - Document parsing
@@ -48,7 +50,7 @@ Validation layers:
 
 1. JSON Schema (vendored files)
 2. Transcribed official validation rules (Category A/B from CBDT PDFs) — each rule needs an id + PDF citation
-3. Platform gates: no OPEN MATERIAL conflict; TaxCalculation present; leftover paise already refused by `006`
+3. Platform gates: no OPEN MATERIAL conflict; TaxCalculation present with `assessmentYear`, `ruleVersion`, `policyProfile`, `policyPackVersion`; leftover paise already refused by `006`; verification checkers from document-gate design §9 (fail closed)
 
 Approval: human confirms they reviewed computation and JSON. Store hash of approved bytes (SHA-256). Recompile invalidates approval.
 
@@ -82,7 +84,7 @@ No arrow to submission.
 
 ## Domain Model Impact
 
-Introduces logical `ITRValidationReport`, `ITRApproval`. May add TaxCase status values for prep only — must not replace `OPEN`/`CLOSED` case lifecycle without an ADR. Filing ack from ITD is out of scope.
+May add logical ITRPrep states (`DRAFT_JSON` …). Must not replace `TaxCase.status` `OPEN`/`CLOSED`.
 
 ## API Impact
 
@@ -103,7 +105,7 @@ No new rates. Validation rules copied from:
 - https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-05/CBDT_e-Filing_ITR%201_Validation%20Rules_AY%202026-27.pdf
 - https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-05/CBDT__e-Filing_ITR%202_Validation%20Rules_AY%202026-27_V1.0.pdf
 
-Transcribe before READY; do not invent.
+Transcribe incrementally in `007-03` with citations. Schema validation is required from the first implementation task. Do not invent extra business rules.
 
 ## Security & Privacy
 
@@ -130,7 +132,7 @@ Waiver: none.
 - Download twice (same hash) allowed
 - Concurrent edit/recompile
 - ITR-1 payload run through ITR-2 rules (must fail)
-- Empty bank details in Refund (schema required BankAccountDtls — open)
+- Empty bank details in Refund (blocked by `012` incomplete)
 
 ## Observability
 
@@ -145,8 +147,10 @@ Unchecked until READY + implementation.
 - [ ] Approval records payload hash.
 - [ ] Recompile clears approval.
 - [ ] No submit API in this spec.
-- [ ] Validation rule ids cite the CBDT PDF.
+- [ ] Validation rule ids that **are implemented** cite the CBDT PDF. Untranscribed PDF rows are skipped, not invented.
 - [ ] Logs omit JSON and PAN.
+- [ ] Download blocked if TaxCalculation lacks `policyProfile` / `policyPackVersion` pins.
+- [ ] Verification checkers do not invent law from a live crawl (pinned pack only).
 
 ## Test Strategy
 
@@ -176,24 +180,20 @@ Feature-flag download. Synthetic only until `000` READY.
 
 ## Open Questions
 
-Critical (block READY):
+None critical.
 
-1. Transcription of CBDT validation-rule PDFs into testable rule ids (large).
-2. TaxCase status vs separate ITRPrep state machine (ADR?).
-3. Refund bank account: which spec owns those facts?
-4. Who may approve in V1 (account holder only)?
-
-Non-blocking: e-verify after user uploads off-platform.
+Follow-on: full ITR-1 (and later ITR-2) PDF transcription.
 
 ## Dependencies
 
-- `006` DRAFT, vendored schemas, CBDT validation PDFs
-- `004`, `005`
+- `006`, `004`, `005`, `012`
+- vendored schemas, CBDT validation PDFs
+- `013` DRAFT (submit out of this spec)
 - `000` Lane B
 
 ## Related ADRs
 
-Maybe required: prep-state vs TaxCase.status. `ADR: not written`.
+`ADR: none` (ITRPrep is a parallel state machine).
 
 ## Implementation Tasks
 

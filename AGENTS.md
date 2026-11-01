@@ -59,7 +59,7 @@ If a request conflicts with `MASTER_PLAN.md`, stop and explain the conflict.
 
 # Development phase
 
-The project is **past specification for V1 foundation**. Agents must not re-open READY specs to invent extra scope.
+The project is **past specification for V1 loop (except Lane B and submit)**. Agents must not re-open READY specs to invent extra scope.
 
 ## Spec status
 
@@ -67,18 +67,24 @@ The project is **past specification for V1 foundation**. Agents must not re-open
 |---|---|---|
 | `000-security-privacy` | DRAFT | No (Lane A still binds; Lane B blocked) |
 | `001-tax-domain` | READY | Yes, after task + plan |
-| `001-evidence` | READY | Yes, after task + plan |
-| `001-review-policy` | READY | Yes, after task + plan |
-| `002-document-ingestion` | READY | Yes, after task + plan |
-| `003-form16-extraction` | READY | Yes, after task + plan |
-| `004-reconciliation` | DRAFT | No |
-| `005-tax-calculation` | DRAFT | No |
-| `006-itr-compiler` | DRAFT | No |
-| `007-validate-approve` | DRAFT | No |
+| `001-evidence` | COMPLETED | Provenance implemented. ADR-0002. |
+| `001-review-policy` | COMPLETED | Composite decision. ADR-0003. |
+| `002-document-ingestion` | COMPLETED | Document contract. `packages/document-domain`. |
+| `003-form16-extraction` | COMPLETED | Form 16 rules extract. `packages/form16-extraction`. |
+| `004-reconciliation` | COMPLETED | Conflict records. `packages/reconciliation`. |
+| `005-tax-calculation` | READY | Yes, after task + plan |
+| `006-itr-compiler` | READY | Yes, after task + plan |
+| `007-validate-approve` | READY | Yes, after task + plan |
+| `008-ais-extraction` | READY | Yes, after task + plan |
+| `009-form26as-extraction` | READY | Yes, after task + plan |
+| `010-taxpayer-identity` | READY | Yes, after task + plan |
+| `011-bank-interest-extraction` | READY | Yes, after task + plan |
+| `012-refund-bank-account` | READY | Yes, after task + plan |
+| `013-official-filing` | DRAFT | No (no official API pin; after JSON) |
 
-ADRs **0001** (paise), **0002** (evidence graph), **0003** (composite review) are **Accepted**.
+ADRs **0001** (paise), **0002** (evidence graph), **0003** (composite review), **0004** (tax rules as data) are **Accepted**.
 
-Do not implement `004`–`007`. Those specs are **DRAFT**.
+Do not implement `000` or `013`. Those specs are **DRAFT**.
 
 ## How to implement
 
@@ -101,9 +107,12 @@ Order of first code:
 001-04 unit tests
     ↓
 then 001-evidence, 001-review-policy, 002, then 003
+  ↓
+then 004 → 005 → 006 → 007 (JSON download)
 ```
 
 Do not start `003` before `001`, `001-evidence`, `001-review-policy`, and `002` types exist.
+Do not start `013` (submit) or `000` (Lane B).
 
 ## Data allowed now
 

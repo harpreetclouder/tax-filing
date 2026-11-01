@@ -17,7 +17,12 @@ API filing is after JSON.
 
 | Slice | Status |
 |---|---|
-| `001-01`–`001-03`, `001-05` | Done (`packages/tax-domain`) |
+| `001-01`–`001-05` | Done (`packages/tax-domain`, including 001-04) |
+| `001e-01`–`001e-04` | Done (`packages/evidence`) |
+| `001r-01`–`001r-04` | Done (`packages/review-policy`) |
+| `002-01`–`002-04` | Done (`packages/document-domain`) |
+| `003-01`–`003-06` | Done (`packages/form16-extraction`) |
+| `004-01`–`004-05` | Done (`packages/reconciliation`) |
 | AY 2026-27 ITR schemas | Research only (`schemas/itr/ay-2026-27/`) |
 | Parser cascade (rules first, tiny LLM last) | Specified in `003`, not built |
 
@@ -27,71 +32,65 @@ API filing is after JSON.
 
 Implement in this order. One plan per task before code.
 
-### `001-tax-domain` (almost done)
+### `001-tax-domain` (done for V1 types)
 
 | ID | Task |
 |---|---|
-| `001-04` | Remaining spec AC tests / no tax-calc export |
+| `001-01`–`001-05` | Completed |
 
-### `001-evidence` + ADR-0002
-
-| ID | Task |
-|---|---|
-| `001e-01` | Evidence type and document ownership |
-| `001e-02` | `evidenceIds` citations and ACCEPTED invariant |
-| `001e-03` | Locator rules including USER_ENTRY |
-| `001e-04` | Tests including log redaction |
-
-### `001-review-policy` + ADR-0003
+### `001-evidence` + ADR-0002 (done)
 
 | ID | Task |
 |---|---|
-| `001r-01` | Decision function and enums |
-| `001r-02` | MATERIAL vs LOW criticality |
-| `001r-03` | High confidence + weak evidence tests |
-| `001r-04` | Log contract |
+| `001e-01`–`001e-04` | Completed |
 
-### `002-document-ingestion`
+### `001-review-policy` + ADR-0003 (done)
 
 | ID | Task |
 |---|---|
-| `002-01` | Document type, hash, MIME, page count |
-| `002-02` | DocumentType enum (FORM_16, AIS, FORM_26AS, UNKNOWN) |
-| `002-03` | Fixture injector for tests |
-| `002-04` | Log redaction tests |
+| `001r-01`–`001r-04` | Completed |
 
-### `003-form16-extraction` (parser)
+### `002-document-ingestion` (done)
 
 | ID | Task |
 |---|---|
-| `003-01` | Classification rules + UNKNOWN |
-| `003-02` | Extract salary, TDS, AY, employer + Evidence |
-| `003-03` | Paise conversion (tested) |
-| `003-04` | Review-policy integration |
-| `003-05` | Negative fixtures (AIS, 26AS, malformed) |
-| `003-06` | Log redaction and no-tax-engine tests |
+| `002-01`–`002-04` | Completed |
 
-Bank PDF/CSV extractors are **not** in these specs. They need their own READY spec after `002`/`003` types exist.
+### `003-form16-extraction` (done)
+
+| ID | Task |
+|---|---|
+| `003-01`–`003-06` | Completed (`packages/form16-extraction`) |
+
+### `004-reconciliation` (done)
+
+| ID | Task |
+|---|---|
+| `004-01`–`004-05` | Completed (`packages/reconciliation`) |
+
+Bank interest: `011` READY (`INTEREST_CERTIFICATE` only). Refund account is `012`.
 
 ---
 
-## Whole loop — DRAFT specs (no tasks yet)
+## READY loop specs — tasks **not created yet**
 
-| Spec | Status | Why it stays DRAFT |
-|---|---|---|
-| `004-reconciliation` | DRAFT | Merge-vs-two-facts and TDS bucketing open |
-| `005-tax-calculation` | DRAFT | Official AY 2026-27 rates not copied |
-| `006-itr-compiler` | DRAFT | Digest, identity fields, leftover paise |
-| `007-validate-approve` | DRAFT | Validation-rule transcription; no submit |
-| Filing API | not created | After JSON |
-| `000-security-privacy` | DRAFT | Lane B |
+Create after `001`–`004` types exist, one plan per task.
 
-Do not create `004`–`007` implementation tasks until those specs are READY.
+| Spec | Status |
+|---|---|
+| `005`–`012` | READY |
+| `013-official-filing` | DRAFT — no official API pin |
+| `000-security-privacy` | DRAFT — Lane B |
+
+Do not skip `001-04`. Do not implement `013` or `000`.
+
+Not specified: dividend, capital gains, salary slips, upload UX, 80C-family deductions.
 
 ---
 
 ## Do not
 
 - Jump to ITR JSON from `001` facts
-- Create `004`–`007` tasks from this note
+- Implement `013` submit or `000` Lane B
 - Parse whole PDFs in one LLM call (`003` cascade)
+- Invent standard deduction in `005` pack `itd-help-salaried-v1`

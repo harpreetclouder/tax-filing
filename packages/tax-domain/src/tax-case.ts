@@ -5,11 +5,15 @@ import type { TaxFact } from "./tax-fact.js";
 
 export type CaseStatus = "OPEN" | "CLOSED";
 
+export const TAX_REGIMES = ["UNKNOWN", "NEW_115BAC", "OLD"] as const;
+export type TaxRegime = (typeof TAX_REGIMES)[number];
+
 export type TaxCase = {
   caseId: string;
   assessmentYear: string;
   previousYear: string;
   status: CaseStatus;
+  taxRegime: TaxRegime;
   facts: readonly TaxFact[];
 };
 
@@ -18,6 +22,7 @@ export type CreateTaxCaseInput = {
   assessmentYear: string;
   previousYear: string;
   status?: CaseStatus;
+  taxRegime?: TaxRegime;
 };
 
 export function createTaxCase(input: CreateTaxCaseInput): TaxCase {
@@ -35,6 +40,11 @@ export function createTaxCase(input: CreateTaxCaseInput): TaxCase {
     reject("CASE_STATUS", "status must be OPEN or CLOSED");
   }
 
+  const taxRegime = input.taxRegime ?? "UNKNOWN";
+  if (taxRegime !== "UNKNOWN" && taxRegime !== "NEW_115BAC" && taxRegime !== "OLD") {
+    reject("TAX_REGIME", "taxRegime must be UNKNOWN, NEW_115BAC, or OLD");
+  }
+
   const caseId = input.caseId ?? randomUUID();
   if (caseId.length === 0) {
     reject("CASE_ID", "caseId is required");
@@ -45,6 +55,7 @@ export function createTaxCase(input: CreateTaxCaseInput): TaxCase {
     assessmentYear: input.assessmentYear,
     previousYear: input.previousYear,
     status,
+    taxRegime,
     facts: [],
   };
 }

@@ -88,6 +88,17 @@ If the spec does not touch taxpayer data or credentials, it may say `No taxpayer
 
 ---
 
+## Document gate + LLM gateway (design)
+
+Approved design (Approach 3): `docs/architecture/document-gate-llm-gateway-design.md`
+
+- Stage 0 document gate → Stage 1 minimize/redact → Stage 2 LLM gateway (optional)
+- Secure “need more docs” intake on our encrypted path — not vendor-as-upload
+- International readiness via `policyProfile` (provisioned; not certification)
+- Proposed ADR: `docs/adr/0005-llm-gateway.md` (**Proposed** — Accept only with `000` READY)
+
+Lane A still applies. Do not implement production gateway/encryption from the design alone.
+
 ## Explicit non-work now
 
 Do not create security microservices, IAM code, encryption wrappers, or DPDP UX from this note.

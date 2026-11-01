@@ -32,14 +32,22 @@ Copy `SPEC_TEMPLATE.md`.
 |---|---|---|
 | [000-security-privacy](000-security-privacy.md) | DRAFT | Lane A mandatory now. Lane B blocked by §38/§43. |
 | [001-tax-domain](001-tax-domain.md) | READY | TaxCase / TaxFact. ADR-0001 Accepted. |
-| [001-evidence](001-evidence.md) | READY | Provenance graph. ADR-0002 Accepted. |
-| [001-review-policy](001-review-policy.md) | READY | Composite decision. ADR-0003 Accepted. |
-| [002-document-ingestion](002-document-ingestion.md) | READY | Document contract (not full upload product). |
-| [003-form16-extraction](003-form16-extraction.md) | READY | Form 16 classify + extract labeled totals. |
-| [004-reconciliation](004-reconciliation.md) | DRAFT | Conflicts; no averaging. |
-| [005-tax-calculation](005-tax-calculation.md) | DRAFT | Engine; rates not invented. |
-| [006-itr-compiler](006-itr-compiler.md) | DRAFT | Official ITR JSON map. |
-| [007-validate-approve](007-validate-approve.md) | DRAFT | Validate, approve, download. No submit. |
+| [001-evidence](001-evidence.md) | COMPLETED | Provenance graph. ADR-0002 Accepted. |
+| [001-review-policy](001-review-policy.md) | COMPLETED | Composite decision. ADR-0003 Accepted. |
+| [002-document-ingestion](002-document-ingestion.md) | COMPLETED | Document contract (`packages/document-domain`). |
+| [003-form16-extraction](003-form16-extraction.md) | COMPLETED | Form 16 classify + extract (`packages/form16-extraction`). |
+| [004-reconciliation](004-reconciliation.md) | COMPLETED | Conflicts; no averaging; no merge (`packages/reconciliation`). |
+| [005-tax-calculation](005-tax-calculation.md) | READY | Engine; ITD help-page pack. ADR-0004. |
+| [006-itr-compiler](006-itr-compiler.md) | READY | ITR-1 JSON map. Digest `"-"`. |
+| [007-validate-approve](007-validate-approve.md) | READY | Schema, approve, download. No submit. |
+| [008-ais-extraction](008-ais-extraction.md) | READY | AIS labeled salary/TDS. |
+| [009-form26as-extraction](009-form26as-extraction.md) | READY | 26AS labeled TDS. |
+| [010-taxpayer-identity](010-taxpayer-identity.md) | READY | ITR PersonalInfo. No Aadhaar. |
+| [011-bank-interest-extraction](011-bank-interest-extraction.md) | READY | Interest certificate. |
+| [012-refund-bank-account](012-refund-bank-account.md) | READY | ITR Refund bank. User entry. |
+| [013-official-filing](013-official-filing.md) | DRAFT | ITD submit. No API pin. |
+
+Not specified yet (PRODUCT_PLAN later): dividend, capital gains/broker, salary slips, rent/insurance, upload UX, chapter VIA deductions.
 
 Foundation analysis: `docs/architecture/spec-dependency-analysis.md`  
 Security guardrails: `docs/architecture/security-guardrails.md` (Lane A now, Lane B deferred)  

@@ -1,7 +1,13 @@
 import { reject } from "./errors.js";
 import type { FactValue } from "./fact-value.js";
 
-export const FACT_KINDS = ["SALARY_GROSS", "TDS", "ASSESSMENT_YEAR", "EMPLOYER"] as const;
+export const FACT_KINDS = [
+  "SALARY_GROSS",
+  "TDS",
+  "ASSESSMENT_YEAR",
+  "EMPLOYER",
+  "BANK_INTEREST",
+] as const;
 export type FactKind = (typeof FACT_KINDS)[number];
 
 export const FACT_CATEGORIES = ["INCOME", "TAX_CREDIT", "PARTY", "CASE_METADATA"] as const;
@@ -47,6 +53,11 @@ const KIND_RULES: Record<FactKind, KindRule> = {
     incomeHead: null,
     valueTypes: new Set(["EMPLOYER", "UNKNOWN"]),
   },
+  BANK_INTEREST: {
+    category: "INCOME",
+    incomeHead: "OTHER_SOURCES",
+    valueTypes: new Set(["MONEY", "UNKNOWN"]),
+  },
 };
 
 export function isFactKind(value: string): value is FactKind {
@@ -65,7 +76,7 @@ export function assertKindRules(input: {
   valueType: FactValue["type"];
 } {
   if (!isFactKind(input.kind)) {
-    reject("KIND_UNKNOWN", "kind is not in the first-slice catalog");
+    reject("KIND_UNKNOWN", "kind is not in the fact catalog");
   }
   if (!CATEGORY_SET.has(input.category)) {
     reject("CATEGORY_UNKNOWN", "category is not in the closed set");
@@ -76,13 +87,13 @@ export function assertKindRules(input: {
 
   const rule = KIND_RULES[input.kind];
   if (input.category !== rule.category) {
-    reject("KIND_CATEGORY", "kind and category do not match the first-slice table");
+    reject("KIND_CATEGORY", "kind and category do not match the catalog table");
   }
   if (rule.incomeHead === null && input.incomeHead !== undefined) {
     reject("INCOME_HEAD_FORBIDDEN", "incomeHead is only valid when category is INCOME");
   }
   if (rule.incomeHead !== null && input.incomeHead !== rule.incomeHead) {
-    reject("KIND_INCOME_HEAD", "kind and incomeHead do not match the first-slice table");
+    reject("KIND_INCOME_HEAD", "kind and incomeHead do not match the catalog table");
   }
   if (!rule.valueTypes.has(input.valueType)) {
     reject("KIND_VALUE", "value type does not match kind");

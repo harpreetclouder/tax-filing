@@ -2,16 +2,20 @@
 
 ## Status
 
-DRAFT
+READY
 
-Do not create tasks, plans, or production code from this spec.
+READY bar: ITR-1 JSON for AY 2026-27. ITR-2 mapping is a later task, not this bar.
+
+`CreationInfo.Digest` may be `"-"` (schema pattern `-|.{44}`). Do not invent a hash. Leftover paise: reject (`001` helper). ADR: none (covered by ADR-0001).
+
+Tasks may be created. Production code only after a task file and its plan exist.
 
 Research: `docs/architecture/itr-json-ay-2026-27-research.md`  
 Schemas: `schemas/itr/ay-2026-27/`
 
 ## Summary
 
-Map ACCEPTED facts + a `TaxCalculation` into official CBDT ITR JSON for AY 2026-27 (ITR-1 and/or ITR-2). Deterministic field mapping. Schema-validate. Do not file. Do not let an LLM choose the form or invent fields.
+Map ACCEPTED facts + a `TaxCalculation` into official CBDT **ITR-1** JSON for AY 2026-27. Deterministic field mapping. Schema-validate. Do not file. Do not let an LLM choose the form or invent fields.
 
 ## Problem
 
@@ -19,12 +23,12 @@ The V1 product exit is a file the taxpayer can import into the [offline utility]
 
 ## Goals
 
-- Pin AY **2026-27**. `Form_ITR1.AssessmentYear` / `Form_ITR2.AssessmentYear` = `"2026"`.
-- Choose ITR-1 vs ITR-2 with **coded eligibility rules**, with a reason string (PRODUCT_PLAN §22).
+- Pin AY **2026-27**. `Form_ITR1.AssessmentYear` = `"2026"`.
+- Choose ITR-1 with **coded eligibility rules**, with a reason string (PRODUCT_PLAN §22). Not ITR-1 → **ineligible**, do not emit JSON (ITR-2 later).
 - Map domain kinds to schema names (research table).
-- Convert paise → ITR integer rupees only via `itrIntegerRupees` (reject leftover paise until rounding ADR).
+- Convert paise → ITR integer rupees only via `itrIntegerRupees` (reject leftover paise).
 - Validate against vendored schema files (SHA-256 in `schemas/itr/ay-2026-27/SOURCE.md`).
-- Emit `{ "ITR": { "ITR1" | "ITR2": { ... } } }`.
+- Emit `{ "ITR": { "ITR1": { ... } } }` only.
 
 ## Non-Goals
 
@@ -59,17 +63,19 @@ JSON Schema validate (draft-04 files)
 ITR payload (unapproved)
 ```
 
-Eligibility (V1, from ITD downloads blurb, still to confirm against notified form):
+Eligibility (V1, from [ITD salaried AY 2026-27](https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1)):
 
-ITR-1: resident (other than RNOR), total income within portal limit, salary, limited HP/OS, LTCG 112A cap, agri cap. Anything outside → ITR-2 if ITR-2 rules match, else **ineligible / NEEDS_REVIEW** (do not emit JSON).
+ITR-1: resident (other than RNOR), total income up to ₹50 lakh from the listed heads, and not in the page’s ITR-1 exclusion list. Anything outside → **ineligible / NEEDS_REVIEW** (do not emit ITR-2 from this READY bar).
 
 LLM may not choose the form.
 
-PersonalInfo.PAN: only if an identity spec later supplies a synthetic or user-entered PAN; this spec does not add Aadhaar. Missing identity → do not compile.
+PersonalInfo: owned by `010`. Missing/incomplete identity → do not compile.
 
-`SchemaVer` / `FormVer`: emit the **pattern in the schema file** (`Ver1.0`), not the filename suffix (V1.1/V1.2). Documented in research.
+Refund bank: owned by `012`. Missing → do not compile.
 
-`CreationInfo.Digest`: open question; do not invent an algorithm.
+`SchemaVer` / `FormVer`: emit `Ver1.0` as in the schema file.
+
+`CreationInfo.Digest`: emit `"-"` if the algorithm is unknown (schema allows). `SWCreatedBy` / `JSONCreatedBy`: from config matching `[S][W][0-9]{8}` (tests: `SW00000000`). Not a tax figure.
 
 ## User Flow
 
@@ -129,9 +135,9 @@ Waiver: none.
 |---|---|
 | Leftover paise | Do not emit ITR JSON |
 | Schema invalid | Fail; do not “fix up” with LLM |
-| Ineligible for ITR-1 and ITR-2 | No payload |
+| Ineligible for ITR-1 | No payload |
 | OPEN conflict / no TaxCalculation | Refuse |
-| Digest unknown | Do not invent; block READY/implementation of that field |
+| Digest algorithm unknown | Emit `"-"`; do not invent a hash |
 
 ## Edge Cases
 
@@ -148,7 +154,7 @@ Waiver: none.
 
 Unchecked until READY + implementation.
 
-- [ ] Envelope `{ ITR: { ITR1 } }` or `{ ITR: { ITR2 } }`.
+- [ ] Envelope `{ ITR: { ITR1 } }` (ITR-2 out of this bar).
 - [ ] AssessmentYear field `2026` for AY 2026-27 cases.
 - [ ] Schema validation against vendored files.
 - [ ] `itrIntegerRupees` used; remainder rejects compile.
@@ -185,25 +191,19 @@ Re-vendor schema when ITD publishes a new file; bump pin; do not silently reuse 
 
 ## Open Questions
 
-Critical (block READY):
+None critical.
 
-1. `CreationInfo` fields: SWCreatedBy, Digest algorithm.
-2. Rounding leftover paise (ADR; `001` currently rejects ITR helper).
-3. PersonalInfo required fields (address, DOB, EmployerCategory) — identity spec or this spec?
-4. Confirm ITR-1 eligibility against notified AY 2026-27 form, not only the downloads blurb.
-5. V1 emit ITR-1 only vs ITR-1 and ITR-2.
-
-Non-blocking: ITR-3/4, Schedule FA.
+Follow-on: ITR-2 map; real SW vendor code; Digest hash if CBDT documents one.
 
 ## Dependencies
 
-- `001`, `001e`, `005` (DRAFT), vendored schemas
-- Identity/PAN spec if PersonalInfo is in V1
+- `001`, `001e`, `005`, `010`, `012`, vendored schemas
 - `000` Lane B
 
 ## Related ADRs
 
-Required before READY: leftover-paise rounding; possibly Digest. `ADR: not written`.
+- `0001` leftover paise reject
+- `ADR: none` for Digest hyphen
 
 ## Implementation Tasks
 
@@ -213,5 +213,5 @@ After READY only.
 2. `006-02` ITR-1 field map for first-slice facts + TaxCalculation
 3. `006-03` Schema validate
 4. `006-04` Rupee conversion gate
-5. `006-05` ITR-2 map (if V1 includes it)
+5. `006-05` ITR-2 map (later; not this READY bar)
 6. `006-06` Tests against vendored schema

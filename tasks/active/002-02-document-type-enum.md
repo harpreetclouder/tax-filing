@@ -22,7 +22,7 @@ READY
 
 ## Goal
 
-DocumentType: FORM_16 | AIS | FORM_26AS | UNKNOWN. Type is mutable after classification. AIS/26AS reserved, not extracted in `002`.
+DocumentType: FORM_16 | AIS | FORM_26AS | INTEREST_CERTIFICATE | BANK_STATEMENT | UNKNOWN. Mutable after classification. Extractors live in `003` / `008` / `009` / `011`.
 
 ## Current State
 
@@ -30,21 +30,21 @@ Depends on `002-01`.
 
 ## Out of Scope
 
-Classifier behavior (`003`). Bank document types.
+Classifier behavior (`003`). Extraction of reserved types.
 
 ## Implementation Outline
 
-1. Closed enum.
+1. Closed enum (six values per READY spec).
 2. Allow UNKNOWN → FORM_16 after classify.
 
 ## Acceptance Criteria
 
-- [ ] Enum is closed to the four values.
-- [ ] documentType may start UNKNOWN.
+- [x] Enum is closed to the six READY values.
+- [x] documentType may start UNKNOWN.
 
 ## Tests
 
-- [ ] Closed set / mutation after classify
+- [x] Closed set / mutation after classify
 
 ## Security
 

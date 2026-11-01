@@ -2,11 +2,11 @@
 
 ## Status
 
-READY
+COMPLETED
 
 Depends on Accepted `docs/adr/0003-composite-review-policy.md`.
 
-Tasks may be created. Production code only after a task file and its plan exist.
+Lane A binds. `000-security-privacy` remains DRAFT (Lane B deferred).
 
 ## Summary
 
@@ -33,7 +33,7 @@ Without this policy, `003` would copy `confidence > 0.995` from `PRODUCT_PLAN.md
 
 ## Current Behavior
 
-No policy implementation. PRODUCT_PLAN §18 examples are not accepted.
+`packages/review-policy` implements `decideReview`. PRODUCT_PLAN §18 numeric examples are not used.
 
 ## Proposed Behavior
 
@@ -135,10 +135,10 @@ Decision enum, policy version, model/prompt/schema versions. No PII.
 
 Cannot be implemented without a task + plan.
 
-- [ ] Policy does not use a single confidence cutoff as the only rule.
-- [ ] High confidence + weak evidence cannot be `CANDIDATE_AUTO` for MATERIAL fields.
-- [ ] Policy cannot set `ACCEPTED`.
-- [ ] Numeric thresholds are configuration-only and absent from this spec.
+- [x] Policy does not use a single confidence cutoff as the only rule.
+- [x] High confidence + weak evidence cannot be `CANDIDATE_AUTO` for MATERIAL fields.
+- [x] Policy cannot set `ACCEPTED`.
+- [x] Numeric thresholds are configuration-only and absent from this spec.
 
 ## Test Strategy
 

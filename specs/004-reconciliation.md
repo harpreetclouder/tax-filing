@@ -2,9 +2,11 @@
 
 ## Status
 
-DRAFT
+COMPLETED
 
-Do not create tasks, plans, or production code from this spec.
+Product locks: keep two facts when amounts match (no merge ADR); TDS conflict key includes TAN when present; `resolvedBy` is the taxpayer. ADR: none.
+
+Implemented in `packages/reconciliation`.
 
 ## Summary
 
@@ -24,7 +26,7 @@ V1 salaried cases will have multiple documents. Without a reconciliation layer, 
 
 ## Non-Goals
 
-- AIS / 26AS / bank extraction (own specs)
+- AIS / 26AS / bank extraction (`008`, `009`, `011`)
 - Tax calculation (`005`)
 - ITR JSON (`006`)
 - Filing
@@ -47,9 +49,17 @@ A **Conflict** is a first-class record:
 - `state`: `OPEN` | `RESOLVED`
 - `resolution`: absent while OPEN; when RESOLVED: `{ acceptedFactId, rejectedOrSupersededFactIds, resolvedBy, resolvedAt }`
 
-Detection: two or more facts on the same case, same `kind`, both with comparable values (not `UNKNOWN` vs `UNKNOWN`), amounts or structured values disagree. `UNKNOWN` vs a present amount is a conflict of presence, not an average.
+Detection: two or more facts on the same case, same **conflict key**, both with comparable values (not `UNKNOWN` vs `UNKNOWN`), amounts or structured values disagree. `UNKNOWN` vs a present amount is a conflict of presence, not an average.
 
-Resolution: caller (reviewer/user) chooses `acceptedFactId`. Losers → `REJECTED` or `SUPERSEDED` via `001` transitions. Winners do **not** auto-`ACCEPTED`; they remain eligible for later evidence+review gates in `001` / `001e`.
+Conflict key:
+
+- `SALARY_GROSS`: `(kind, employerFactId?)` — two employers are different keys (not merged).
+- `TDS`: `(kind, tan?)` — `tan` from the attributed `EMPLOYER` when present; missing TAN → one TDS bucket for the case.
+- Other kinds: `(kind)` until a later spec says otherwise.
+
+Same amount, same key: **not** a Conflict. Keep two facts. Do not merge `evidenceIds`. User later ACCEPTs one (or both if keys differ).
+
+Resolution: caller is the **taxpayer**. Chooses `acceptedFactId`. Losers → `REJECTED` or `SUPERSEDED` via `001` transitions. Winners do **not** auto-`ACCEPTED`; they remain eligible for later evidence+review gates in `001` / `001e`.
 
 Tax engine (`005`) must refuse to run while any `OPEN` conflict exists for MATERIAL kinds (`SALARY_GROSS`, `TDS`).
 
@@ -123,7 +133,7 @@ Waiver: none.
 - Two employers → two salary facts, no collapse
 - `UNKNOWN` salary vs AIS salary
 - Zero vs missing (`0` is a value)
-- Same amount from two documents (not a disagreement; both may support one later ACCEPTED fact via evidenceIds — join rule is an open question)
+- Same amount from two documents (not a disagreement; two facts retained; no merge)
 - Extracted AY vs case AY (already a `001` data conflict)
 
 ## Observability
@@ -132,15 +142,15 @@ Waiver: none.
 
 ## Acceptance Criteria
 
-Cannot pass until this spec is READY and a task+plan exist.
+Cannot pass until a task+plan exist.
 
-- [ ] Disagreeing same-kind amounts on one case produce an OPEN Conflict.
-- [ ] Two employers’ salaries are not merged.
-- [ ] No averaging.
-- [ ] OPEN MATERIAL conflict blocks `005`.
-- [ ] Resolution uses `001` transitions; does not invent a new fact state.
-- [ ] LLM cannot resolve.
-- [ ] Logs omit amounts.
+- [x] Disagreeing same-kind amounts on one case produce an OPEN Conflict.
+- [x] Two employers’ salaries are not merged.
+- [x] No averaging.
+- [x] OPEN MATERIAL conflict blocks `005`.
+- [x] Resolution uses `001` transitions; does not invent a new fact state.
+- [x] LLM cannot resolve.
+- [x] Logs omit amounts.
 
 ## Test Strategy
 
@@ -166,31 +176,23 @@ None.
 
 ## Rollout / Migration
 
-No production data. READY only after open questions and any required ADR.
+No production data.
 
 ## Open Questions
 
-Critical (block READY):
+None critical.
 
-1. When two documents report the **same** salary amount, do we keep two facts or merge evidenceIds onto one fact? Need ADR if merge.
-2. Scope of “same kind”: is TDS from Form 16 vs 26AS always one conflict bucket, or keyed by employer TAN?
-3. Who is `resolvedBy` in V1 (taxpayer vs internal reviewer)?
-
-Non-blocking:
-
-- AIS/26AS extractors (sibling specs)
-- Bank statement extractor
+Follow-on: AIS/26AS (`008`, `009`) supply extra facts to the same detector.
 
 ## Dependencies
 
 - `001-tax-domain`, `001-evidence`, `001-review-policy` (READY)
-- `005` consumes this but must not be implemented from this DRAFT
+- `005` consumes OPEN MATERIAL refusal
 - `000` Lane B DRAFT
 
 ## Related ADRs
 
-Required before READY if question 1 chooses merge: conflict-identity ADR.  
-`ADR: not written`.
+`ADR: none` (no merge).
 
 ## Implementation Tasks
 

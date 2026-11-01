@@ -126,7 +126,7 @@ Next: `001-04` remaining unit tests for `001` ACs (many already covered).
 
 Queued READY-spec tasks in `tasks/active/` for evidence, review-policy, documents, Form 16 parser (`001-04`, `001e-*`, `001r-*`, `002-*`, `003-*`). Map: `docs/architecture/v1-loop-backlog.md`.
 
-Did **not** create `004`–`007` tasks (no specs). Bank CSV/PDF extractors not in `002` yet.
+Did **not** create `004`–`007` tasks (specs were missing then; now DRAFT, still no tasks). Bank CSV/PDF extractors not in `002` yet.
 
 ## 2026-08-16 — DRAFT specs 004–007
 
@@ -137,11 +137,121 @@ Added DRAFT (not READY, no tasks/code):
 - `006-itr-compiler` — Official schema map; no submit; no Aadhaar
 - `007-validate-approve` — Schema + approval + download; no portal API
 
-Critical open questions keep them DRAFT (tax rates, Digest, identity fields, validation-rule transcription).
+Critical open questions keep them DRAFT (tax rates, Digest, leftover paise, validation-rule transcription).
+
+## 2026-08-16 — DRAFT specs 008–013
+
+Added DRAFT (not READY, no tasks/code):
+
+- `008-ais-extraction` — labeled AIS salary/TDS; official layout not pinned
+- `009-form26as-extraction` — labeled 26AS TDS; layout not pinned
+- `010-taxpayer-identity` — ITR PersonalInfo; no Aadhaar
+- `011-bank-interest-extraction` — needs `001`/`002` extend
+- `012-refund-bank-account` — ITR Refund user entry
+- `013-official-filing` — ITD submit after `007`; no API pin; `000` blocks prod
+
+Not specified: dividend, CG/broker, salary slips, upload UX, chapter VIA.
+
+## 2026-08-16 — READY 004–012
+
+Locked product decisions and marked **READY** (no implementation in this step):
+
+- `004` — keep two facts; TDS keyed by TAN; taxpayer resolves
+- `005` — ITD salaried help-page slabs/87A/cess; ADR-0004; no invented standard deduction
+- `006` — ITR-1 only; Digest `"-"`; leftover paise reject
+- `007` — schema + approval + download; PDF rules incremental
+- `008` / `009` — labeled extract like `003`
+- `010` — `TaxpayerIdentity` USER_ENTRY; ITR-1 Address.required
+- `011` — interest certificate; `BANK_INTEREST` on `001`
+- `012` — refund bank user entry
+
+Still DRAFT: `000` (Lane B), `013` (no official API pin).
+
+## 2026-08-16 — 001-04 tax-domain AC sweep
+
+Completed `001-04`. `packages/tax-domain`: 45 tests. Added `taxRegime` (`UNKNOWN` | `NEW_115BAC` | `OLD`), `BANK_INTEREST` kind, AY 2026-27 pairing tests. Still no tax engine export. Lane A logs unchanged.
+
+Plan: `plans/001-04-tax-domain-ac-tests.md`. Task: `tasks/completed/001-04-tax-domain-ac-tests.md`.
+
+## 2026-08-16 — 001e-01 Evidence type
+
+`packages/evidence`: `createEvidence` requires `documentId` + `caseId`. TaxFact still cites via `evidenceIds` only (no nested `source`). Logs omit `extractedText`. 4 tests.
+
+Locator USER_ENTRY rules are `001e-03`. ACCEPTED invariant remains `001e-02`.
+
+Plan: `plans/001e-01-evidence-type.md`.
+
+## 2026-08-16 — 001e-02 citations
+
+`assertCitations` / `appendCitation` / `acceptCitedFact`. Dangling ids rejected. Two documents can cite one salary fact. Empty evidenceIds cannot ACCEPTED salary/TDS.
+
+## 2026-08-16 — 001e-03 locators
+
+USER_ENTRY needs no page. Paged amounts require `pageNumber` (not invented as 1). `evidenceQuality` STRONG/PARTIAL/ABSENT; missing text is not STRONG.
+
+## 2026-08-16 — 001e-04 + spec COMPLETED
+
+`001-evidence` ACs verified (59 tests: 45 domain + 14 evidence). Spec status COMPLETED. Next: `001r-01` review policy.
+
+## 2026-08-17 — 001r review policy COMPLETED
+
+`packages/review-policy`: composite `decideReview` (`review-policy/v1`). MATERIAL + PARTIAL/ABSENT → `NEEDS_REVIEW`. `CANDIDATE_AUTO` maps to `CANDIDATE`, never `ACCEPTED`. No `0.995`. Safe logs: ids + decision only.
+
+70 tests (45 domain + 14 evidence + 11 policy). Next: `002` document contract.
+
+## 2026-08-29 — 002 document contract COMPLETED
+
+`packages/document-domain`: `createDocument`, closed `DocumentType` (6 values), `DocumentFixtureStore`, `safeDocumentLogFields`. Duplicate hash retained. No bytes/hash in logs. Spec COMPLETED.
+
+86 tests (45 domain + 14 evidence + 11 policy + 16 document). Next: `003` Form 16.
+
+## 2026-09-07 — 003-01 Form 16 classifier
+
+`packages/form16-extraction`: `classifyForm16ByRules` (rules only). FORM_16 when title + s.203 or ≥2 support signals. AIS/26AS → not FORM_16. Title-only → UNCERTAIN (no guess, no LLM yet). `safeClassifyLogFields` omits page text.
+
+94 tests (+8). Next: `003-02` field extraction.
+
+## 2026-09-07 — 003-02 Form 16 field extraction
+
+`extractForm16`: classify then labeled totals only (SALARY_GROSS, TDS, AY, EMPLOYER) → Evidence + createExtractedFact. Missing → UNKNOWN. Components not summed. No ACCEPTED. Non-FORM_16 → empty facts. `parseLabeledInrToPaise` + safe extract logs.
+
+102 tests. Next: `003-03` paise hardening (or keep thin and proceed `003-04`).
+
+## 2026-09-13 — Document gate + LLM gateway design
+
+Approach 3 approved: Stage 0 gate → Stage 1 redact → Stage 2 LLM gateway; secure ask-for-docs intake on our encrypted path; `policyProfile` for IN + international provision. Design: `docs/architecture/document-gate-llm-gateway-design.md`. ADR-0005 Proposed (not Accepted). `000` stays DRAFT — no production gateway code. Resume code on `003-03`+ synthetic/rules.
+
+## 2026-09-13 — Living compliance (design §9)
+
+Retrieve → DRAFT policyPack → human Accept → pin on case → filing verification checkers. In-flight keeps pin until re-validate. No silent auto-comply. Design §9 + ADR-0005 note + `000` Q 29d–f. Still no production retrieval/gateway code. Next code: `003-03`+.
+
+## 2026-09-14 — Tax engine compliance pins + 003-03
+
+`005`/`007` require TaxCalculation pins: `policyProfile` + `policyPackVersion` (with AY + ruleVersion). Refs: `docs/architecture/tax-engine-compliance-pins.md`, design §9, ADR-0004 follow-through. No live-fetch mid-calc.
+
+`003-03`: hardened `parseLabeledInrToPaise` (integer-only, leftover paise, reject sci-notation). 108 tests. Next: `003-04` review-policy integration.
+
+## 2026-09-14 — 003-04 Form 16 review-policy
+
+`extractForm16` applies `decideReview` (`review-policy/v1`) per fact → `policyDecisions`. MATERIAL+PARTIAL → NEEDS_REVIEW. Never ACCEPTED. 112 tests. Next: `003-05` negative fixtures.
+
+## 2026-09-14 — 003-05 Form 16 negative fixtures
+
+AIS/26AS/noise/empty/malformed/conflicting titles: no Form 16 facts; `failure` recorded (NOT_FORM_16|EMPTY|MALFORMED); pipeline does not crash. 119 tests. Next: `003-06` log/invariants → mark `003` COMPLETED.
+
+## 2026-11-01 — 003 Form 16 COMPLETED
+
+`003-06`: log redaction + no-tax/ITR export invariants. Spec `003` Status COMPLETED. `packages/form16-extraction` (38 tests). Workspace ~124 tests. Next: `004` reconciliation.
+
+## 2026-11-01 — 004 reconciliation COMPLETED
+
+`packages/reconciliation`: `Conflict` + `detectConflicts` + taxpayer `resolveConflict` + `assertNoOpenMaterialConflicts`. No averaging, no evidence merge, no LLM resolver, winner not auto-ACCEPTED. Lane A logs: caseId/conflictId/kind/state/factCount.
+
+28 package tests. Workspace 152 tests. Spec `004` Status COMPLETED. Next: `005` tax calculation.
 
 ### Not started (implementation)
 
-- `001-04` then `001e` → `001r` → `002` → `003`
-- Specs `004`–`007` (reconciliation, tax, ITR JSON, approval)
+- `005` → `007` (task+plan per slice)
+- Production gateway / policyPack retrieval (blocked on `000` + ADR-0005)
+- `013` / Lane B
 - Git commits
-- `000` Lane B / production-data gate

@@ -39,6 +39,41 @@ describe("TaxCase", () => {
     expect(taxCase.assessmentYear).toBe(AY_2025_26);
     expect(taxCase.previousYear).toBe(PY_2024_25);
     expect(taxCase.status).toBe("OPEN");
+    expect(taxCase.taxRegime).toBe("UNKNOWN");
+  });
+
+  it("pairs AY 2026-27 with previous year 2025-26", () => {
+    expect(previousYearOf("2026-27")).toBe("2025-26");
+    const taxCase = createTaxCase({
+      assessmentYear: "2026-27",
+      previousYear: "2025-26",
+    });
+    expect(taxCase.assessmentYear).toBe("2026-27");
+    expect(taxCase.previousYear).toBe("2025-26");
+  });
+
+  it("accepts NEW_115BAC and OLD taxRegime and rejects unknown values", () => {
+    expect(
+      createTaxCase({
+        assessmentYear: AY_2025_26,
+        previousYear: PY_2024_25,
+        taxRegime: "NEW_115BAC",
+      }).taxRegime,
+    ).toBe("NEW_115BAC");
+    expect(
+      createTaxCase({
+        assessmentYear: AY_2025_26,
+        previousYear: PY_2024_25,
+        taxRegime: "OLD",
+      }).taxRegime,
+    ).toBe("OLD");
+    expect(() =>
+      createTaxCase({
+        assessmentYear: AY_2025_26,
+        previousYear: PY_2024_25,
+        taxRegime: "DEFAULT" as never,
+      }),
+    ).toThrow(DomainError);
   });
 
   it("rejects a previousYear that is not the FY immediately preceding the AY", () => {
@@ -213,6 +248,16 @@ describe("TaxFact", () => {
         value: { type: "MONEY", currency: "INR", amountMinor: -1 },
       }),
     ).toThrow(DomainError);
+    expect(() =>
+      createTaxFact({
+        taxCase,
+        assessmentYear: AY_2025_26,
+        kind: "TDS",
+        category: "TAX_CREDIT",
+        state: "CANDIDATE",
+        value: { type: "MONEY", currency: "INR", amountMinor: -1 },
+      }),
+    ).toThrow(DomainError);
   });
 
   it("retains two disagreeing SALARY_GROSS candidates with unique factIds", () => {
@@ -250,6 +295,51 @@ describe("TaxFact", () => {
     expect(first.factId).not.toBe(second.factId);
 
     expect(() => addFact(withBoth, first)).toThrow(DomainError);
+  });
+
+  it("allows UNKNOWN salary and present TDS on the same case", () => {
+    const taxCase = openCase();
+    const salary = createTaxFact({
+      taxCase,
+      assessmentYear: AY_2025_26,
+      kind: "SALARY_GROSS",
+      category: "INCOME",
+      incomeHead: "SALARIES",
+      state: "UNKNOWN",
+      value: { type: "UNKNOWN" },
+    });
+    const tds = createTaxFact({
+      taxCase,
+      assessmentYear: AY_2025_26,
+      kind: "TDS",
+      category: "TAX_CREDIT",
+      state: "CANDIDATE",
+      value: { type: "MONEY", currency: "INR", amountMinor: 1 },
+    });
+    const withBoth = addFact(addFact(taxCase, salary), tds);
+    expect(withBoth.facts).toHaveLength(2);
+    expect(withBoth.facts[0]?.value).toEqual({ type: "UNKNOWN" });
+  });
+
+  it("retains two EMPLOYER facts for two employers", () => {
+    const taxCase = openCase();
+    const first = createTaxFact({
+      taxCase,
+      assessmentYear: AY_2025_26,
+      kind: "EMPLOYER",
+      category: "PARTY",
+      state: "CANDIDATE",
+      value: { type: "EMPLOYER", legalName: "One Pvt Ltd" },
+    });
+    const second = createTaxFact({
+      taxCase,
+      assessmentYear: AY_2025_26,
+      kind: "EMPLOYER",
+      category: "PARTY",
+      state: "CANDIDATE",
+      value: { type: "EMPLOYER", legalName: "Two Pvt Ltd" },
+    });
+    expect(addFact(addFact(taxCase, first), second).facts).toHaveLength(2);
   });
 });
 

@@ -2,9 +2,11 @@
 
 ## Status
 
-READY
+COMPLETED
 
 Depends on `specs/001-tax-domain.md` and Accepted `docs/adr/0002-evidence-topology.md`.
+
+Lane A binds. `000-security-privacy` remains DRAFT (Lane B deferred).
 
 Tasks may be created. Production code only after a task file and its plan exist.
 
@@ -38,7 +40,7 @@ Define Evidence as a first-class record owned by a Document and cited by `TaxFac
 
 ## Current Behavior
 
-No evidence store. `001-tax-domain` reserves `evidenceIds` as opaque. PRODUCT_PLAN nested `source` is not accepted.
+`packages/evidence` and `packages/tax-domain` implement Evidence + `evidenceIds` citations. PRODUCT_PLAN nested `source` is not accepted.
 
 ## Proposed Behavior
 
@@ -151,11 +153,11 @@ Log `caseId`, `documentId`, `evidenceId`, method, version ids. Do not log `extra
 
 Cannot be implemented without a task + plan.
 
-- [ ] Evidence requires `documentId`.
-- [ ] Material `ACCEPTED` facts require at least one `evidenceId`.
-- [ ] Two documents can cite the same salary fact without deleting prior evidence.
-- [ ] `TaxFact` has no page/bbox fields.
-- [ ] Tests never require PII in logs.
+- [x] Evidence requires `documentId`.
+- [x] Material `ACCEPTED` facts require at least one `evidenceId`.
+- [x] Two documents can cite the same salary fact without deleting prior evidence.
+- [x] `TaxFact` has no page/bbox fields.
+- [x] Tests never require PII in logs.
 
 ## Test Strategy
 

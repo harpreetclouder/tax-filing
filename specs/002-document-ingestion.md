@@ -2,11 +2,9 @@
 
 ## Status
 
-READY
+COMPLETED
 
-READY bar is the **document contract**, not the full upload product.
-
-Tasks may be created. Production code only after a task file and its plan exist.
+Contract READY bar implemented in `packages/document-domain`. Upload UX, virus-scan, and OCR vendor remain out of scope.
 
 ## Summary
 
@@ -21,15 +19,15 @@ Define `Document` identity, pages/content access, and `DocumentType` so Evidence
 - `Document`: `documentId`, `caseId`, content hash, MIME type, byte size, page count
 - Content readable by page for fixtures and later OCR output
 - `DocumentType` includes `FORM_16` and `UNKNOWN`
-- Reserved types for negative tests: `AIS`, `FORM_26AS` (values only; do not extract here)
-- `002` owns the type enum; `003` owns Form-16-vs-not classification behavior
+- `DocumentType` includes `FORM_16`, `AIS`, `FORM_26AS`, `INTEREST_CERTIFICATE`, `BANK_STATEMENT`, `UNKNOWN`
+- `002` owns the type enum; extractors live in `003` / `008` / `009` / `011`. This spec does not extract.
 
 ## Non-Goals (for the contract READY bar)
 
 - Web upload UX
 - Virus-scan implementation (production requirement, named Lane B / later task)
 - OCR engine choice (later ADR)
-- Extracting AIS, 26AS, bank statements
+- Extracting AIS, 26AS, bank statements (`008`, `009`, `011`; DRAFT)
 - Duplicate-document product policy beyond storing a hash
 
 ## Current Behavior
@@ -49,9 +47,9 @@ Logical `Document`:
 - `documentType` (enum; may start `UNKNOWN`; **mutable** after classification)
 - content accessor: original bytes and/or per-page image/text once produced
 
-`DocumentType`: `FORM_16` | `AIS` | `FORM_26AS` | `UNKNOWN`
+`DocumentType`: `FORM_16` | `AIS` | `FORM_26AS` | `INTEREST_CERTIFICATE` | `BANK_STATEMENT` | `UNKNOWN`
 
-`AIS` and `FORM_26AS` are reserved for negative tests. This spec does not extract them.
+This spec does not extract any of them. `BANK_STATEMENT` is reserved until a later extractor; `011` extracts `INTEREST_CERTIFICATE` only.
 
 Storage is **in-memory/fixture-injectable** for tests. Object-store vs database bytes is a later ADR and is not required to implement the contract.
 
@@ -120,12 +118,12 @@ Waiver: none.
 
 Contract tests for the first `002` tasks.
 
-- [ ] Document requires `documentId`, `caseId`, SHA-256 `contentHash`, MIME type.
-- [ ] `DocumentType` includes `FORM_16` and `UNKNOWN`.
-- [ ] `AIS` and `FORM_26AS` exist as reserved enum values.
-- [ ] `documentType` can change from `UNKNOWN` to `FORM_16`.
-- [ ] This spec does not extract salary or calculate tax.
-- [ ] No document contents in logs.
+- [x] Document requires `documentId`, `caseId`, SHA-256 `contentHash`, MIME type.
+- [x] `DocumentType` includes `FORM_16` and `UNKNOWN`.
+- [x] `AIS`, `FORM_26AS`, `INTEREST_CERTIFICATE`, and `BANK_STATEMENT` exist as enum values.
+- [x] `documentType` can change from `UNKNOWN` to `FORM_16`.
+- [x] This spec does not extract salary or calculate tax.
+- [x] No document contents in logs.
 
 ## Test Strategy
 
@@ -144,7 +142,7 @@ Later (not blocking `003`): upload UX, virus scan implementation, OCR vendor ADR
 ## Dependencies
 
 - `001-tax-domain` (READY) for `caseId`
-- `000-security-privacy` (DRAFT, Lane B)
+- `000-security-privacy` (Ready, Lane B)
 - `001-evidence` consumes `documentId`
 
 ## Related ADRs

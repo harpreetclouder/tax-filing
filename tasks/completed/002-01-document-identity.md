@@ -1,0 +1,63 @@
+# Task: Document identity contract
+
+## ID
+
+`002-01`
+
+## Spec
+
+`specs/002-document-ingestion.md`
+
+## ADR
+
+none
+
+## Plan
+
+`plans/002-01-document-type.md`
+
+## Status
+
+DONE
+
+## Goal
+
+Document: documentId, caseId, SHA-256 contentHash, mimeType, byteSize, pageCount (omit if unknown).
+
+## Current State
+
+No document package.
+
+## Out of Scope
+
+Upload UX, virus scan, OCR vendor, extraction.
+
+## Implementation Outline
+
+1. Document type in `packages/document-domain`.
+2. Reject missing caseId or hash.
+
+## Acceptance Criteria
+
+- [x] Document cannot exist without caseId and contentHash.
+- [x] Hash is SHA-256 hex of original bytes.
+
+## Tests
+
+- [x] Construction invariants
+
+## Security
+
+Lane A: do not log bytes or PAN-like filenames. Lane B: deferred (`000`).
+
+## Risks
+
+Pretending unknown MIME is PDF.
+
+## Definition of Done
+
+- [x] Plan exists and was followed
+- [x] Tests passed
+- [x] Spec ACs for this slice verified
+- [x] `docs/WORK_PROGRESS.md` updated
+- [x] Task moved to `tasks/completed/`

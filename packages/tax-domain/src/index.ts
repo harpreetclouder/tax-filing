@@ -1,6 +1,13 @@
 export { DomainError } from "./errors.js";
 export { parseAssessmentYear, previousYearOf, assertAyPyPair } from "./assessment-year.js";
-export { createTaxCase, type TaxCase, type CaseStatus, type CreateTaxCaseInput } from "./tax-case.js";
+export {
+  createTaxCase,
+  TAX_REGIMES,
+  type TaxCase,
+  type CaseStatus,
+  type TaxRegime,
+  type CreateTaxCaseInput,
+} from "./tax-case.js";
 export {
   createTaxFact,
   createExtractedFact,

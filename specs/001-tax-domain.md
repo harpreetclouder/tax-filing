@@ -59,6 +59,7 @@ Required:
 - `assessmentYear` (s. 2(9): twelve months commencing 1 April)
 - `previousYear` (s. 3: financial year immediately preceding that AY)
 - `status`: `OPEN` | `CLOSED` (case lifecycle only; not fact state and not filing state)
+- `taxRegime`: `UNKNOWN` | `NEW_115BAC` | `OLD` (user-selected; default `UNKNOWN`; `005` refuses `UNKNOWN`)
 
 A case does not become filing-ready because extraction ran.
 
@@ -154,7 +155,13 @@ Non-money facts:
 
 Multiple employers produce multiple facts. Do not merge or overwrite silently.
 
-Additional kinds (interest, dividends, capital gains, deductions) are **not** specified here. Later specs extend the `kind` catalog.
+### Catalog extensions
+
+| Kind | Category | Income head | Spec |
+|---|---|---|---|
+| `BANK_INTEREST` | INCOME | OTHER_SOURCES | `011` (labeled certificate interest) |
+
+Dividend, capital gains, chapter VIA remain unspecified.
 
 ### Conflicts
 
@@ -318,7 +325,7 @@ Non-blocking (owned elsewhere):
 - Review policy — `specs/001-review-policy.md` + Accepted ADR-0003
 - Document contract — `specs/002-document-ingestion.md`
 - Form 16 line mapping — `003`
-- PAN on employer — later identity spec, not this slice
+- PAN on employer — `010` (taxpayer PAN is not an employer field)
 
 ## Dependencies
 

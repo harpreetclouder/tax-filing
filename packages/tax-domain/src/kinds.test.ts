@@ -16,9 +16,9 @@ function openCase() {
 }
 
 describe("closed catalogs", () => {
-  it("exposes only the first-slice fact kinds", () => {
+  it("exposes first-slice kinds plus BANK_INTEREST", () => {
     expect([...FACT_KINDS].sort()).toEqual(
-      ["ASSESSMENT_YEAR", "EMPLOYER", "SALARY_GROSS", "TDS"].sort(),
+      ["ASSESSMENT_YEAR", "BANK_INTEREST", "EMPLOYER", "SALARY_GROSS", "TDS"].sort(),
     );
   });
 
@@ -147,5 +147,31 @@ describe("kind rules", () => {
         value: { type: "EMPLOYER", legalName: "Example Pvt Ltd" },
       }),
     ).toThrow(DomainError);
+  });
+
+  it("requires BANK_INTEREST as INCOME OTHER_SOURCES", () => {
+    const taxCase = openCase();
+    expect(() =>
+      createTaxFact({
+        taxCase,
+        assessmentYear: AY,
+        kind: "BANK_INTEREST",
+        category: "INCOME",
+        incomeHead: "SALARIES",
+        state: "CANDIDATE",
+        value: { type: "MONEY", currency: "INR", amountMinor: 100 },
+      }),
+    ).toThrow(DomainError);
+
+    const fact = createTaxFact({
+      taxCase,
+      assessmentYear: AY,
+      kind: "BANK_INTEREST",
+      category: "INCOME",
+      incomeHead: "OTHER_SOURCES",
+      state: "CANDIDATE",
+      value: { type: "MONEY", currency: "INR", amountMinor: 100 },
+    });
+    expect(fact.incomeHead).toBe("OTHER_SOURCES");
   });
 });
