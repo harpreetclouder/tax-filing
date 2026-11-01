@@ -257,9 +257,17 @@ Refuses OPEN MATERIAL conflicts, UNKNOWN regime, missing DOB, missing/unknown pi
 
 32 package tests. Workspace 184 tests. Spec `005` Status COMPLETED. Next: `006` ITR compiler.
 
+## 2026-11-01 — 006 ITR-1 compiler
+
+`packages/itr-compiler`: `determineITRForm`, `compileItr1`, `validateItr1Schema`, `safeCompileLogFields`. ITR-1 only for AY 2026-27 (resident, total income ≤ ₹50 lakh, salary-slice facts). Envelope `{ ITR: { ITR1 } }`, AssessmentYear `2026`, Digest `"-"`, no Aadhaar. Draft-04 validation against vendored `ITR-1_2026_Main_V1.1.json`. Paise remainders refuse via `itrIntegerRupees`. No LLM, no portal submit.
+
+21 package tests. Workspace 205 tests. Spec `006` Status COMPLETED for the ITR-1 READY bar. Identity and refund bank are compile inputs in this package, not full `010`/`012` packages. Next: `007` validate/approve (or `006-05` ITR-2 later).
+
 ### Not started (implementation)
 
-- `006` → `007` (task+plan per slice)
+- `007` (task+plan per slice)
+- `006-05` ITR-2 (follow-on)
+- `010` / `012` full packages (compiler already consumes their input shapes)
 - Production gateway / policyPack retrieval (blocked on `000` + ADR-0005)
 - `013` / Lane B
 - Git commits

@@ -2,9 +2,9 @@
 
 ## Status
 
-READY
+COMPLETED
 
-READY bar: ITR-1 JSON for AY 2026-27. ITR-2 mapping is a later task, not this bar.
+ITR-1 JSON for AY 2026-27. ITR-2 mapping is follow-on task `006-05`, not this bar.
 
 `CreationInfo.Digest` may be `"-"` (schema pattern `-|.{44}`). Do not invent a hash. Leftover paise: reject (`001` helper). ADR: none (covered by ADR-0001).
 
@@ -152,16 +152,16 @@ Waiver: none.
 
 ## Acceptance Criteria
 
-Unchecked until READY + implementation.
+ITR-1 bar checked. `006-05` (ITR-2) is still open.
 
-- [ ] Envelope `{ ITR: { ITR1 } }` (ITR-2 out of this bar).
-- [ ] AssessmentYear field `2026` for AY 2026-27 cases.
-- [ ] Schema validation against vendored files.
-- [ ] `itrIntegerRupees` used; remainder rejects compile.
-- [ ] Form chosen by rules with a reason; not by LLM.
-- [ ] No Aadhaar written.
-- [ ] No portal submit.
-- [ ] Logs omit JSON body and PAN.
+- [x] Envelope `{ ITR: { ITR1 } }` (ITR-2 out of this bar).
+- [x] AssessmentYear field `2026` for AY 2026-27 cases.
+- [x] Schema validation against vendored files.
+- [x] `itrIntegerRupees` used; remainder rejects compile.
+- [x] Form chosen by rules with a reason; not by LLM.
+- [x] No Aadhaar written.
+- [x] No portal submit.
+- [x] Logs omit JSON body and PAN.
 
 ## Test Strategy
 
