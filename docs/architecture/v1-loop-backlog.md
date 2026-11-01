@@ -27,6 +27,7 @@ API filing is after JSON.
 | `006-01`–`006-04`, `006-06` | Done (`packages/itr-compiler`, ITR-1). `006-05` ITR-2 later |
 | `014-01`–`014-03` | Done (`packages/scenario-evals`). Synthetic UC-1…UC-6 + cited slabs. `npm run eval` |
 | `007-01`–`007-06` | Done (`packages/validate-approve`). Schema + approve + download. No submit. |
+| `008-01`–`008-05` | Done (`packages/ais-extraction`). Labeled AIS salary/TDS. No LLM. |
 | AY 2026-27 ITR schemas | Research only (`schemas/itr/ay-2026-27/`) |
 | Parser cascade (rules first, tiny LLM last) | Specified in `003`, not built |
 
@@ -85,7 +86,8 @@ Create after `001`–`006` ITR-1 types exist, one plan per task.
 | `005-tax-calculation` | COMPLETED (`packages/tax-engine`) |
 | `006-itr-compiler` | COMPLETED ITR-1 (`packages/itr-compiler`); `006-05` ITR-2 later |
 | `007-validate-approve` | COMPLETED (`packages/validate-approve`) |
-| `008`–`012` | READY |
+| `008-ais-extraction` | COMPLETED (`packages/ais-extraction`) |
+| `009`–`012` | READY |
 | `013-official-filing` | DRAFT — no official API pin |
 | `014-scenario-evals` | COMPLETED (`packages/scenario-evals`) |
 | `000-security-privacy` | DRAFT — Lane B |

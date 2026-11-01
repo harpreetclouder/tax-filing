@@ -40,7 +40,7 @@ Copy `SPEC_TEMPLATE.md`.
 | [005-tax-calculation](005-tax-calculation.md) | COMPLETED | Engine; ITD help-page pack. ADR-0004. `packages/tax-engine`. |
 | [006-itr-compiler](006-itr-compiler.md) | COMPLETED | ITR-1 JSON (`packages/itr-compiler`). Digest `"-"`. |
 | [007-validate-approve](007-validate-approve.md) | COMPLETED | Schema + approve + download (`packages/validate-approve`). No submit. |
-| [008-ais-extraction](008-ais-extraction.md) | READY | AIS labeled salary/TDS. |
+| [008-ais-extraction](008-ais-extraction.md) | COMPLETED | AIS labeled salary/TDS (`packages/ais-extraction`). |
 | [009-form26as-extraction](009-form26as-extraction.md) | READY | 26AS labeled TDS. |
 | [010-taxpayer-identity](010-taxpayer-identity.md) | READY | ITR PersonalInfo. No Aadhaar. |
 | [011-bank-interest-extraction](011-bank-interest-extraction.md) | READY | Interest certificate. |

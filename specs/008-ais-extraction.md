@@ -2,11 +2,9 @@
 
 ## Status
 
-READY
+COMPLETED
 
 READY bar matches `003`: labeled totals, rules first, no official AIS JSON pin required. Reuse `SALARY_GROSS` / `TDS` (not new kinds). Per-TAN TDS rows when TAN is labeled.
-
-Tasks may be created. Production code only after a task file and its plan exist.
 
 ## Summary
 
@@ -146,15 +144,15 @@ Log `caseId`, `documentId`, classification, skip class, model/prompt version. No
 
 ## Acceptance Criteria
 
-- [ ] AIS classified as `AIS` by rules baseline on synthetic fixtures.
-- [ ] Form 16 / 26AS fixtures are not extracted as AIS.
-- [ ] Labeled salary and TDS become integer paise when present.
-- [ ] Missing labels → `UNKNOWN`.
-- [ ] No `ACCEPTED` from this layer.
-- [ ] No tax/ITR/filing.
-- [ ] Unsupported AIS sections are skipped, not guessed as new kinds.
-- [ ] Whole-file LLM dump forbidden (test or review).
-- [ ] Logs have no PAN / evidence text.
+- [x] AIS classified as `AIS` by rules baseline on synthetic fixtures.
+- [x] Form 16 / 26AS fixtures are not extracted as AIS.
+- [x] Labeled salary and TDS become integer paise when present.
+- [x] Missing labels → `UNKNOWN`.
+- [x] No `ACCEPTED` from this layer.
+- [x] No tax/ITR/filing.
+- [x] Unsupported AIS sections are skipped, not guessed as new kinds.
+- [x] Whole-file LLM dump forbidden (test or review).
+- [x] Logs have no PAN / evidence text.
 
 ## Test Strategy
 

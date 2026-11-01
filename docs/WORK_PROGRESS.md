@@ -277,10 +277,16 @@ UC-3 records current engine: `BANK_INTEREST` is not in TI. UC-5 compile is `INEL
 
 23 package tests. Workspace 233 tests. Spec `007` Status COMPLETED. Next: `008` AIS extract, or `010`/`012` full packages, or `006-05` ITR-2.
 
+## 2026-11-02 — 008 AIS extraction COMPLETED
+
+`packages/ais-extraction`: `classifyAisByRules` + `extractAis`. Rules-only. Form 16 / 26AS are negatives. Labeled salary/TDS/AY/employer → paise + Evidence. Missing → UNKNOWN. Multiple rows stay multiple facts. Interest/dividend/SFT/CG skipped (`skipped_unsupported_section`), not new kinds. FY is not AY. Synthetic JSON/CSV parsed in code (not an official AIS schema). Password-protected / malformed → failure, no crash. `review-policy/v1`; never ACCEPTED. No tax/ITR/LLM. Logs: ids, classification, skip class.
+
+16 package tests. Workspace 249 tests. Spec `008` Status COMPLETED. Next: `009` Form 26AS extract.
+
 ### Not started (implementation)
 
 - `006-05` ITR-2 (follow-on)
-- `008` / `009` / `011` extractors (READY)
+- `009` / `011` extractors (READY)
 - `010` / `012` full packages (compiler and 007 already consume their input shapes)
 - Production gateway / policyPack retrieval (blocked on `000` + ADR-0005)
 - `013` / Lane B

@@ -75,7 +75,7 @@ The project is **past specification for V1 loop (except Lane B and submit)**. Ag
 | `005-tax-calculation` | COMPLETED | Deterministic engine. `packages/tax-engine`. ADR-0004. |
 | `006-itr-compiler` | COMPLETED | ITR-1 JSON. `packages/itr-compiler`. ITR-2 is `006-05`. |
 | `007-validate-approve` | COMPLETED | Schema + approve + download. `packages/validate-approve`. |
-| `008-ais-extraction` | READY | Yes, after task + plan |
+| `008-ais-extraction` | COMPLETED | AIS labeled salary/TDS. `packages/ais-extraction`. |
 | `009-form26as-extraction` | READY | Yes, after task + plan |
 | `010-taxpayer-identity` | READY | Yes, after task + plan |
 | `011-bank-interest-extraction` | READY | Yes, after task + plan |
