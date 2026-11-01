@@ -18,7 +18,7 @@ none
 
 ## Status
 
-IN_PROGRESS
+DONE
 
 ## Goal
 
@@ -40,14 +40,14 @@ Inventing rules from memory. ITR-2 emit. Submit.
 
 ## Acceptance Criteria
 
-- [ ] Implemented rule ids cite the CBDT PDF
-- [ ] Uncited rule objects rejected
-- [ ] Verification checkers use pinned pack only (no live crawl)
+- [x] Implemented rule ids cite the CBDT PDF
+- [x] Uncited rule objects rejected
+- [x] Verification checkers use pinned pack only (no live crawl)
 
 ## Tests
 
-- [ ] Uncited rule rejected
-- [ ] Empty transcribed set does not invent rows
+- [x] Uncited rule rejected
+- [x] Empty transcribed set does not invent rows
 
 ## Security
 
@@ -59,8 +59,8 @@ Guessing PDF rule text.
 
 ## Definition of Done
 
-- [ ] Plan exists and was followed
-- [ ] Tests passed
-- [ ] Spec acceptance criteria covered by this task are verified
-- [ ] `docs/WORK_PROGRESS.md` updated
-- [ ] Task moved to `tasks/completed/`
+- [x] Plan exists and was followed
+- [x] Tests passed
+- [x] Spec acceptance criteria covered by this task are verified
+- [x] `docs/WORK_PROGRESS.md` updated
+- [x] Task moved to `tasks/completed/`

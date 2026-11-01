@@ -18,7 +18,7 @@ none
 
 ## Status
 
-IN_PROGRESS
+DONE
 
 ## Goal
 
@@ -40,14 +40,14 @@ New behavior.
 
 ## Acceptance Criteria
 
-- [ ] Logs omit JSON and PAN
-- [ ] All spec ACs checked
+- [x] Logs omit JSON and PAN
+- [x] All spec ACs checked
 
 ## Tests
 
-- [ ] Log redaction
-- [ ] Full UC-1 path
-- [ ] No submit symbol
+- [x] Log redaction
+- [x] Full UC-1 path
+- [x] No submit symbol
 
 ## Security
 
@@ -59,8 +59,8 @@ Leaking payload in error messages.
 
 ## Definition of Done
 
-- [ ] Plan exists and was followed
-- [ ] Tests passed
-- [ ] Spec acceptance criteria covered by this task are verified
-- [ ] `docs/WORK_PROGRESS.md` updated
-- [ ] Task moved to `tasks/completed/`
+- [x] Plan exists and was followed
+- [x] Tests passed
+- [x] Spec acceptance criteria covered by this task are verified
+- [x] `docs/WORK_PROGRESS.md` updated
+- [x] Task moved to `tasks/completed/`

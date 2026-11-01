@@ -84,7 +84,8 @@ Create after `001`–`006` ITR-1 types exist, one plan per task.
 |---|---|
 | `005-tax-calculation` | COMPLETED (`packages/tax-engine`) |
 | `006-itr-compiler` | COMPLETED ITR-1 (`packages/itr-compiler`); `006-05` ITR-2 later |
-| `007`–`012` | READY |
+| `007-validate-approve` | COMPLETED (`packages/validate-approve`) |
+| `008`–`012` | READY |
 | `013-official-filing` | DRAFT — no official API pin |
 | `014-scenario-evals` | COMPLETED (`packages/scenario-evals`) |
 | `000-security-privacy` | DRAFT — Lane B |

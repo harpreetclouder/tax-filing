@@ -18,7 +18,7 @@ none
 
 ## Status
 
-IN_PROGRESS
+DONE
 
 ## Goal
 
@@ -40,16 +40,16 @@ Portal submit (`013`). Payment. Aadhaar e-verify.
 
 ## Acceptance Criteria
 
-- [ ] Approval required before download
-- [ ] Download blocked if TaxCalculation lacks pins
-- [ ] No submit API
+- [x] Approval required before download
+- [x] Download blocked if TaxCalculation lacks pins
+- [x] No submit API
 
 ## Tests
 
-- [ ] Unapproved download refused
-- [ ] Second download same hash ok
-- [ ] Missing pins stay DRAFT_JSON
-- [ ] No submit export
+- [x] Unapproved download refused
+- [x] Second download same hash ok
+- [x] Missing pins stay DRAFT_JSON
+- [x] No submit export
 
 ## Security
 
@@ -61,8 +61,8 @@ Returning a recompiled payload.
 
 ## Definition of Done
 
-- [ ] Plan exists and was followed
-- [ ] Tests passed
-- [ ] Spec acceptance criteria covered by this task are verified
-- [ ] `docs/WORK_PROGRESS.md` updated
-- [ ] Task moved to `tasks/completed/`
+- [x] Plan exists and was followed
+- [x] Tests passed
+- [x] Spec acceptance criteria covered by this task are verified
+- [x] `docs/WORK_PROGRESS.md` updated
+- [x] Task moved to `tasks/completed/`

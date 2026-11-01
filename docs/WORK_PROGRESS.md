@@ -271,11 +271,17 @@ UC-3 records current engine: `BANK_INTEREST` is not in TI. UC-5 compile is `INEL
 
 5 package tests. Workspace 210 tests. Spec `014` Status COMPLETED. Next: `007` validate/approve.
 
+## 2026-11-02 — 007 validate/approve COMPLETED
+
+`packages/validate-approve`: `ItrPrep` states `DRAFT_JSON` → `VALIDATED` → `APPROVED` → `DOWNLOADED` (not `TaxCase.status`; no `SUBMITTED`). Schema gate reuses ITR-1 validator; ITR-1 payload fails ITR-2 schema. Official PDF rule registry is citation-gated; 0 Category A/B rows transcribed (untranscribed skipped, not invented). Platform gates: OPEN MATERIAL conflict, calculation + `policyProfile`/`policyPackVersion` pins, evidence, extraction-only ACCEPTED, gateway egress. Taxpayer `approveItrPrep` stores SHA-256; recompile clears approval. `downloadApprovedBytes` returns approved bytes only (feature-flagged). No submit API. Logs: caseId/state/rule ids/hash only.
+
+23 package tests. Workspace 233 tests. Spec `007` Status COMPLETED. Next: `008` AIS extract, or `010`/`012` full packages, or `006-05` ITR-2.
+
 ### Not started (implementation)
 
-- `007` (task+plan per slice)
 - `006-05` ITR-2 (follow-on)
-- `010` / `012` full packages (compiler already consumes their input shapes)
+- `008` / `009` / `011` extractors (READY)
+- `010` / `012` full packages (compiler and 007 already consume their input shapes)
 - Production gateway / policyPack retrieval (blocked on `000` + ADR-0005)
 - `013` / Lane B
 - Git commits

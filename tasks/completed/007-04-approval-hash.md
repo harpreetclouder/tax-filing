@@ -18,7 +18,7 @@ none
 
 ## Status
 
-IN_PROGRESS
+DONE
 
 ## Goal
 
@@ -40,16 +40,16 @@ LLM approve. RBAC (`000`). Submit.
 
 ## Acceptance Criteria
 
-- [ ] Approval required before download (with `007-05`)
-- [ ] Approval records payload hash
-- [ ] Recompile clears approval
-- [ ] Invalid schema cannot be approved
+- [x] Approval required before download (with `007-05`)
+- [x] Approval records payload hash
+- [x] Recompile clears approval
+- [x] Invalid schema cannot be approved
 
 ## Tests
 
-- [ ] Hash stored
-- [ ] Recompile wipes approvedBy/hash
-- [ ] DRAFT_JSON cannot approve
+- [x] Hash stored
+- [x] Recompile wipes approvedBy/hash
+- [x] DRAFT_JSON cannot approve
 
 ## Security
 
@@ -61,8 +61,8 @@ Hashing a different serialization than download.
 
 ## Definition of Done
 
-- [ ] Plan exists and was followed
-- [ ] Tests passed
-- [ ] Spec acceptance criteria covered by this task are verified
-- [ ] `docs/WORK_PROGRESS.md` updated
-- [ ] Task moved to `tasks/completed/`
+- [x] Plan exists and was followed
+- [x] Tests passed
+- [x] Spec acceptance criteria covered by this task are verified
+- [x] `docs/WORK_PROGRESS.md` updated
+- [x] Task moved to `tasks/completed/`

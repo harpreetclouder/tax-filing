@@ -18,7 +18,7 @@ none
 
 ## Status
 
-IN_PROGRESS
+DONE
 
 ## Goal
 
@@ -40,14 +40,14 @@ Invented business rules. Full PDF transcription (`007-03`). Submit.
 
 ## Acceptance Criteria
 
-- [ ] Invalid schema cannot be approved
-- [ ] ITR-1 payload through ITR-2 schema fails
+- [x] Invalid schema cannot be approved
+- [x] ITR-1 payload through ITR-2 schema fails
 
 ## Tests
 
-- [ ] UC-1 schema pass
-- [ ] Tampered AssessmentYear fail
-- [ ] Wrong-form schema fail
+- [x] UC-1 schema pass
+- [x] Tampered AssessmentYear fail
+- [x] Wrong-form schema fail
 
 ## Security
 
@@ -59,8 +59,8 @@ Duplicating schema files.
 
 ## Definition of Done
 
-- [ ] Plan exists and was followed
-- [ ] Tests passed
-- [ ] Spec acceptance criteria covered by this task are verified
-- [ ] `docs/WORK_PROGRESS.md` updated
-- [ ] Task moved to `tasks/completed/`
+- [x] Plan exists and was followed
+- [x] Tests passed
+- [x] Spec acceptance criteria covered by this task are verified
+- [x] `docs/WORK_PROGRESS.md` updated
+- [x] Task moved to `tasks/completed/`

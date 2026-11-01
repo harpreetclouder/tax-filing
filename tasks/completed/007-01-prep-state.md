@@ -18,7 +18,7 @@ none
 
 ## Status
 
-IN_PROGRESS
+DONE
 
 ## Goal
 
@@ -39,13 +39,13 @@ Schema gate, official PDF rules, download, submit (`013`).
 
 ## Acceptance Criteria
 
-- [ ] Illegal `DRAFT_JSON` → `DOWNLOADED` refused
-- [ ] No `SUBMITTED` state
-- [ ] `TaxCase.status` unchanged
+- [x] Illegal `DRAFT_JSON` → `DOWNLOADED` refused
+- [x] No `SUBMITTED` state
+- [x] `TaxCase.status` unchanged
 
 ## Tests
 
-- [ ] Closed state set and illegal transitions
+- [x] Closed state set and illegal transitions
 
 ## Security
 
@@ -57,8 +57,8 @@ Merging prep into `TaxCase.status`.
 
 ## Definition of Done
 
-- [ ] Plan exists and was followed
-- [ ] Tests passed
-- [ ] Spec acceptance criteria covered by this task are verified
-- [ ] `docs/WORK_PROGRESS.md` updated
-- [ ] Task moved to `tasks/completed/`
+- [x] Plan exists and was followed
+- [x] Tests passed
+- [x] Spec acceptance criteria covered by this task are verified
+- [x] `docs/WORK_PROGRESS.md` updated
+- [x] Task moved to `tasks/completed/`
