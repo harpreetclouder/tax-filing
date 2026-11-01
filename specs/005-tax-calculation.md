@@ -2,7 +2,7 @@
 
 ## Status
 
-READY
+COMPLETED
 
 Official AY 2026-27 slabs, 87A, surcharge, and 4% cess copied from the Income Tax Department salaried help page (citation in Tax Impact). ADR-0004 Accepted.
 
@@ -10,7 +10,7 @@ Official AY 2026-27 slabs, 87A, surcharge, and 4% cess copied from the Income Ta
 
 Standard deduction is **not** in pack `itd-help-salaried-v1` (not on that page). Do not invent ₹75,000.
 
-Tasks may be created. Production code only after a task file and its plan exist.
+Implemented in `@tax-platform/tax-engine`. Pack: `rules/ay-2026-27/itd-help-salaried-v1`.
 
 ## Summary
 
@@ -163,7 +163,24 @@ Amounts below are **rupees** as printed. Engine storage remains **paise** (×100
 | 5,00,001 – 10,00,000 | 12,500 + 20% above 5,00,000 |
 | Above 10,00,000 | 1,12,500 + 30% above 10,00,000 |
 
-Senior (60–79) and super-senior (80+) **old-regime** tables on the same page must be used when DOB selects that band. New-regime slabs on that page are the same for all ages.
+### Old regime (60 years or more but less than 80 during PY)
+
+| Slab (₹) | Rate |
+|---|---|
+| Up to 3,00,000 | Nil |
+| 3,00,001 – 5,00,000 | 5% above 3,00,000 |
+| 5,00,001 – 10,00,000 | 10,000 + 20% above 5,00,000 |
+| Above 10,00,000 | 1,10,000 + 30% above 10,00,000 |
+
+### Old regime (80 years or more during PY)
+
+| Slab (₹) | Rate |
+|---|---|
+| Up to 5,00,000 | Nil |
+| 5,00,001 – 10,00,000 | 20% above 5,00,000 |
+| Above 10,00,000 | 1,00,000 + 30% above 10,00,000 |
+
+The 80+ nil upper bound is the complement of the first published 20% band (starts at ₹5,00,001). New-regime slabs on that page are the same for all ages. DOB still selects the age band.
 
 ### 87A (resident individual)
 
@@ -228,18 +245,18 @@ Waiver: none.
 
 ## Acceptance Criteria
 
-These criteria cannot pass until a task+plan exist.
+Verified in `@tax-platform/tax-engine` (tasks `005-01`–`005-07`).
 
-- [ ] Same inputs + AY + `itd-help-salaried-v1` → identical paise outputs.
-- [ ] No LLM in the engine.
-- [ ] Every calculation names `assessmentYear` and `ruleVersion`.
-- [ ] Every calculation names `policyProfile` and `policyPackVersion`.
-- [ ] OPEN MATERIAL conflict refuses the run.
-- [ ] `UNKNOWN` regime or missing DOB refuses the run.
-- [ ] Historical rule packs are immutable.
-- [ ] Historical policy packs are immutable (corrections = new version).
-- [ ] Pack numbers match the cited ITD tables (exact rupee boundaries).
-- [ ] Logs omit amounts.
+- [x] Same inputs + AY + `itd-help-salaried-v1` → identical paise outputs.
+- [x] No LLM in the engine.
+- [x] Every calculation names `assessmentYear` and `ruleVersion`.
+- [x] Every calculation names `policyProfile` and `policyPackVersion`.
+- [x] OPEN MATERIAL conflict refuses the run.
+- [x] `UNKNOWN` regime or missing DOB refuses the run.
+- [x] Historical rule packs are immutable.
+- [x] Historical policy packs are immutable (corrections = new version).
+- [x] Pack numbers match the cited ITD tables (exact rupee boundaries).
+- [x] Logs omit amounts.
 
 ## Test Strategy
 

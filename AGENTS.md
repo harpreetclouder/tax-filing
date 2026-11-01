@@ -72,7 +72,7 @@ The project is **past specification for V1 loop (except Lane B and submit)**. Ag
 | `002-document-ingestion` | COMPLETED | Document contract. `packages/document-domain`. |
 | `003-form16-extraction` | COMPLETED | Form 16 rules extract. `packages/form16-extraction`. |
 | `004-reconciliation` | COMPLETED | Conflict records. `packages/reconciliation`. |
-| `005-tax-calculation` | READY | Yes, after task + plan |
+| `005-tax-calculation` | COMPLETED | Deterministic engine. `packages/tax-engine`. ADR-0004. |
 | `006-itr-compiler` | READY | Yes, after task + plan |
 | `007-validate-approve` | READY | Yes, after task + plan |
 | `008-ais-extraction` | READY | Yes, after task + plan |

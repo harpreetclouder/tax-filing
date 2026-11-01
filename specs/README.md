@@ -37,7 +37,7 @@ Copy `SPEC_TEMPLATE.md`.
 | [002-document-ingestion](002-document-ingestion.md) | COMPLETED | Document contract (`packages/document-domain`). |
 | [003-form16-extraction](003-form16-extraction.md) | COMPLETED | Form 16 classify + extract (`packages/form16-extraction`). |
 | [004-reconciliation](004-reconciliation.md) | COMPLETED | Conflicts; no averaging; no merge (`packages/reconciliation`). |
-| [005-tax-calculation](005-tax-calculation.md) | READY | Engine; ITD help-page pack. ADR-0004. |
+| [005-tax-calculation](005-tax-calculation.md) | COMPLETED | Engine; ITD help-page pack. ADR-0004. `packages/tax-engine`. |
 | [006-itr-compiler](006-itr-compiler.md) | READY | ITR-1 JSON map. Digest `"-"`. |
 | [007-validate-approve](007-validate-approve.md) | READY | Schema, approve, download. No submit. |
 | [008-ais-extraction](008-ais-extraction.md) | READY | AIS labeled salary/TDS. |

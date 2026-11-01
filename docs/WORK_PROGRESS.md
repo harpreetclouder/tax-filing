@@ -249,9 +249,17 @@ AIS/26AS/noise/empty/malformed/conflicting titles: no Form 16 facts; `failure` r
 
 28 package tests. Workspace 152 tests. Spec `004` Status COMPLETED. Next: `005` tax calculation.
 
+## 2026-11-01 — 005 tax calculation COMPLETED
+
+`packages/tax-engine`: `calculateTax` reads ACCEPTED facts + immutable pack `rules/ay-2026-27/itd-help-salaried-v1` (ITD salaried help page). Pins `ruleVersion` + `policyProfile`/`policyPackVersion` (`compliance/IN-DPDP/v1`, pin-only). Integer paise. No LLM. No standard deduction.
+
+Refuses OPEN MATERIAL conflicts, UNKNOWN regime, missing DOB, missing/unknown pins, no ACCEPTED `SALARY_GROSS`. Logs: caseId/AY/pins/outcome only.
+
+32 package tests. Workspace 184 tests. Spec `005` Status COMPLETED. Next: `006` ITR compiler.
+
 ### Not started (implementation)
 
-- `005` → `007` (task+plan per slice)
+- `006` → `007` (task+plan per slice)
 - Production gateway / policyPack retrieval (blocked on `000` + ADR-0005)
 - `013` / Lane B
 - Git commits

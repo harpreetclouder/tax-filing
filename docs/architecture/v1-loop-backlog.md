@@ -23,6 +23,7 @@ API filing is after JSON.
 | `002-01`–`002-04` | Done (`packages/document-domain`) |
 | `003-01`–`003-06` | Done (`packages/form16-extraction`) |
 | `004-01`–`004-05` | Done (`packages/reconciliation`) |
+| `005-01`–`005-07` | Done (`packages/tax-engine`, pack `itd-help-salaried-v1`) |
 | AY 2026-27 ITR schemas | Research only (`schemas/itr/ay-2026-27/`) |
 | Parser cascade (rules first, tiny LLM last) | Specified in `003`, not built |
 
@@ -74,11 +75,12 @@ Bank interest: `011` READY (`INTEREST_CERTIFICATE` only). Refund account is `012
 
 ## READY loop specs — tasks **not created yet**
 
-Create after `001`–`004` types exist, one plan per task.
+Create after `001`–`005` types exist, one plan per task.
 
 | Spec | Status |
 |---|---|
-| `005`–`012` | READY |
+| `005-tax-calculation` | COMPLETED (`packages/tax-engine`) |
+| `006`–`012` | READY |
 | `013-official-filing` | DRAFT — no official API pin |
 | `000-security-privacy` | DRAFT — Lane B |
 

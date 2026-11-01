@@ -1,0 +1,8 @@
+{
+  "policyProfile": "IN-DPDP",
+  "policyPackVersion": "v1",
+  "status": "Accepted",
+  "purpose": "tax-engine-pin-only",
+  "deniedGatewayPurposes": ["TAX_CALC", "ITR_MAP", "SUBMIT"],
+  "laneB": "deferred-000-security-privacy"
+}

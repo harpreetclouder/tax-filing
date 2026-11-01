@@ -1,0 +1,78 @@
+{
+  "assessmentYear": "2026-27",
+  "ruleVersion": "itd-help-salaried-v1",
+  "source": {
+    "title": "Salaried Individuals for AY 2026-27",
+    "url": "https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1",
+    "retrieved": "2026-08-16"
+  },
+  "disclaimer": "Overview only; Income Tax Act, Rules, and notifications prevail.",
+  "notInPack": [
+    "standardDeduction",
+    "chapterVIA",
+    "interest234",
+    "specialRate112A",
+    "bankInterestInTi",
+    "rebate87AMarginalRelief"
+  ],
+  "totalIncomeFactKinds": ["SALARY_GROSS"],
+  "cessRateBps": 400,
+  "rebate87A": {
+    "NEW_115BAC": {
+      "maxRebateRupees": 60000,
+      "taxableIncomeCapRupees": 1200000
+    },
+    "OLD": {
+      "maxRebateRupees": 12500,
+      "taxableIncomeCapRupees": 500000
+    }
+  },
+  "surcharge": {
+    "NEW_115BAC": [
+      { "upToRupees": 5000000, "rateBps": 0 },
+      { "upToRupees": 10000000, "rateBps": 1000 },
+      { "upToRupees": 20000000, "rateBps": 1500 },
+      { "upToRupees": 50000000, "rateBps": 2500 },
+      { "upToRupees": null, "rateBps": 2500 }
+    ],
+    "OLD": [
+      { "upToRupees": 5000000, "rateBps": 0 },
+      { "upToRupees": 10000000, "rateBps": 1000 },
+      { "upToRupees": 20000000, "rateBps": 1500 },
+      { "upToRupees": 50000000, "rateBps": 2500 },
+      { "upToRupees": null, "rateBps": 3700 }
+    ]
+  },
+  "slabs": {
+    "NEW_115BAC": {
+      "allAges": [
+        { "upToRupees": 400000, "rateBps": 0, "baseTaxRupees": 0, "excessAboveRupees": 0 },
+        { "upToRupees": 800000, "rateBps": 500, "baseTaxRupees": 0, "excessAboveRupees": 400000 },
+        { "upToRupees": 1200000, "rateBps": 1000, "baseTaxRupees": 20000, "excessAboveRupees": 800000 },
+        { "upToRupees": 1600000, "rateBps": 1500, "baseTaxRupees": 60000, "excessAboveRupees": 1200000 },
+        { "upToRupees": 2000000, "rateBps": 2000, "baseTaxRupees": 120000, "excessAboveRupees": 1600000 },
+        { "upToRupees": 2400000, "rateBps": 2500, "baseTaxRupees": 200000, "excessAboveRupees": 2000000 },
+        { "upToRupees": null, "rateBps": 3000, "baseTaxRupees": 300000, "excessAboveRupees": 2400000 }
+      ]
+    },
+    "OLD": {
+      "BELOW_60": [
+        { "upToRupees": 250000, "rateBps": 0, "baseTaxRupees": 0, "excessAboveRupees": 0 },
+        { "upToRupees": 500000, "rateBps": 500, "baseTaxRupees": 0, "excessAboveRupees": 250000 },
+        { "upToRupees": 1000000, "rateBps": 2000, "baseTaxRupees": 12500, "excessAboveRupees": 500000 },
+        { "upToRupees": null, "rateBps": 3000, "baseTaxRupees": 112500, "excessAboveRupees": 1000000 }
+      ],
+      "SENIOR_60_79": [
+        { "upToRupees": 300000, "rateBps": 0, "baseTaxRupees": 0, "excessAboveRupees": 0 },
+        { "upToRupees": 500000, "rateBps": 500, "baseTaxRupees": 0, "excessAboveRupees": 300000 },
+        { "upToRupees": 1000000, "rateBps": 2000, "baseTaxRupees": 10000, "excessAboveRupees": 500000 },
+        { "upToRupees": null, "rateBps": 3000, "baseTaxRupees": 110000, "excessAboveRupees": 1000000 }
+      ],
+      "SUPER_SENIOR_80": [
+        { "upToRupees": 500000, "rateBps": 0, "baseTaxRupees": 0, "excessAboveRupees": 0 },
+        { "upToRupees": 1000000, "rateBps": 2000, "baseTaxRupees": 0, "excessAboveRupees": 500000 },
+        { "upToRupees": null, "rateBps": 3000, "baseTaxRupees": 100000, "excessAboveRupees": 1000000 }
+      ]
+    }
+  }
+}
