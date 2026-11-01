@@ -2,11 +2,9 @@
 
 ## Status
 
-READY
+COMPLETED
 
 READY bar: JSON Schema + platform gates + taxpayer approval + download. Full CBDT validation-PDF transcription is incremental (`007-03`), not a READY blocker. Prep states are **not** `TaxCase.status` (no ADR). Approver: taxpayer. Refund bank: `012`.
-
-Tasks may be created. Production code only after a task file and its plan exist.
 
 ## Summary
 
@@ -142,15 +140,15 @@ Waiver: none.
 
 Unchecked until READY + implementation.
 
-- [ ] Invalid schema cannot be approved.
-- [ ] Approval required before download.
-- [ ] Approval records payload hash.
-- [ ] Recompile clears approval.
-- [ ] No submit API in this spec.
-- [ ] Validation rule ids that **are implemented** cite the CBDT PDF. Untranscribed PDF rows are skipped, not invented.
-- [ ] Logs omit JSON and PAN.
-- [ ] Download blocked if TaxCalculation lacks `policyProfile` / `policyPackVersion` pins.
-- [ ] Verification checkers do not invent law from a live crawl (pinned pack only).
+- [x] Invalid schema cannot be approved.
+- [x] Approval required before download.
+- [x] Approval records payload hash.
+- [x] Recompile clears approval.
+- [x] No submit API in this spec.
+- [x] Validation rule ids that **are implemented** cite the CBDT PDF. Untranscribed PDF rows are skipped, not invented.
+- [x] Logs omit JSON and PAN.
+- [x] Download blocked if TaxCalculation lacks `policyProfile` / `policyPackVersion` pins.
+- [x] Verification checkers do not invent law from a live crawl (pinned pack only).
 
 ## Test Strategy
 
