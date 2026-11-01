@@ -2,11 +2,9 @@
 
 ## Status
 
-READY
+COMPLETED
 
 Labeled 26AS TDS rows; reuse `TDS`. TAN on the row feeds `004`. No kind split. Layout: labeled text like `003` (no invented official XML map).
-
-Tasks may be created. Production code only after a task file and its plan exist.
 
 ## Summary
 
@@ -127,14 +125,14 @@ Waiver: none.
 
 ## Acceptance Criteria
 
-- [ ] 26AS classified on synthetic fixtures.
-- [ ] Form 16 / AIS not extracted as 26AS.
-- [ ] Labeled TDS → paise candidates with Evidence.
-- [ ] Missing TDS → `UNKNOWN`.
-- [ ] No silent sum of unlabeled parts.
-- [ ] No `ACCEPTED`.
-- [ ] No tax/ITR/filing.
-- [ ] Logs omit PAN, TAN, amounts, evidence text.
+- [x] 26AS classified on synthetic fixtures.
+- [x] Form 16 / AIS not extracted as 26AS.
+- [x] Labeled TDS → paise candidates with Evidence.
+- [x] Missing TDS → `UNKNOWN`.
+- [x] No silent sum of unlabeled parts.
+- [x] No `ACCEPTED`.
+- [x] No tax/ITR/filing.
+- [x] Logs omit PAN, TAN, amounts, evidence text.
 
 ## Test Strategy
 

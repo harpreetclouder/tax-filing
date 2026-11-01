@@ -283,11 +283,17 @@ UC-3 records current engine: `BANK_INTEREST` is not in TI. UC-5 compile is `INEL
 
 16 package tests. Workspace 249 tests. Spec `008` Status COMPLETED. Next: `009` Form 26AS extract.
 
+## 2026-11-02 — 009 Form 26AS extraction COMPLETED
+
+`packages/form26as-extraction`: `classifyForm26AsByRules` + `extractForm26As`. Rules-only. Form 16 / AIS are negatives. Labeled TDS rows stay separate facts (salary vs other still `TDS`). Grand total used only when it is the only figure — Part A + Part B are not summed. Zero TDS is `0`; missing is `UNKNOWN`. AY + deductor/TAN. TCS/challan/advance tax skipped. `review-policy/v1`; never ACCEPTED. No tax/ITR/LLM. Logs: ids, tdsRowCount, skip class.
+
+15 package tests. Workspace 264 tests. Spec `009` Status COMPLETED. Next: `010` taxpayer identity or `011` bank interest or `012` refund bank.
+
 ### Not started (implementation)
 
 - `006-05` ITR-2 (follow-on)
-- `009` / `011` extractors (READY)
 - `010` / `012` full packages (compiler and 007 already consume their input shapes)
+- `011` interest extractor (READY)
 - Production gateway / policyPack retrieval (blocked on `000` + ADR-0005)
 - `013` / Lane B
 - Git commits
